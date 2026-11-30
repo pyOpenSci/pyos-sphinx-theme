@@ -11,16 +11,48 @@ This theme follows the [`sphinx-theme-builder` filesystem layout](https://sphinx
 
 ## Create a new development environment
 
+<<<<<<< HEAD
 This repository pins **Python 3.12** via `.python-version`.
 [uv](https://docs.astral.sh/uv/) reads that pin and creates the environment.
 [Nox](https://nox.thea.codes/) runs the docs build inside it.
 
 ### Install uv
+=======
+This repository pins **Python 3.12** via `.python-version`. Use 3.12
+locally so the theme build backend works as expected.
+
+### Using Conda or Mamba
+
+1. If you are a conda or mamba user, create a new environment
+>>>>>>> 63d0ba8 (chore: update nox file to use uv backend and upgrade python)
 
 Follow the [uv installation instructions](https://docs.astral.sh/uv/getting-started/installation/),
 then open a new terminal and run `uv --version` to confirm it is available.
 
+<<<<<<< HEAD
 ### Clone the repository
+=======
+```bash
+mamba create -n pyos_sphinx python=3.12
+mamba activate pyos_sphinx
+```
+
+### Create a venv with Python 3.12
+
+Alternatively you could create a venv environment.
+To create a virtual environment named my_env, run:
+
+```bash
+python3.12 -m venv my_env
+# Activate on mac / linux
+source my_env/bin/activate
+```
+
+### Clone the repository
+
+To develop this theme locally, clone the repository and install the
+dependencies:
+>>>>>>> 63d0ba8 (chore: update nox file to use uv backend and upgrade python)
 
 ```bash
 git clone https://github.com/pyOpenSci/pyos-sphinx-theme.git
@@ -29,11 +61,22 @@ cd pyos-sphinx-theme
 
 ## Build the theme locally
 
+<<<<<<< HEAD
 Nox creates a local environment in a `.nox` folder, installs this theme, and
 builds the documentation (as specified in `noxfile.py`). Output is in
 `_build/html`.
 
 Build once:
+=======
+You can build the documentation for this theme to preview it.
+The easiest way to build the documentation in this repository is to use [the `nox` automation tool](https://nox.thea.codes/), a tool for quickly building environments and running commands within them.
+This ensures that your environment has all the dependencies needed to build the documentation.
+Nox sessions use the `uv` backend when `uv` is installed (faster env creation and installs).
+
+To do so, follow these steps:
+
+1. Install `nox` using either pip, pipx, or uv.
+>>>>>>> 63d0ba8 (chore: update nox file to use uv backend and upgrade python)
 
 ```console
 uv run nox -s docs
@@ -45,16 +88,46 @@ Build with a live-reload server that rebuilds when you change files:
 uv run nox -s docs-live
 ```
 
+<<<<<<< HEAD
 To force Nox to reinstall session dependencies, pass `-r`:
+=======
+or, with uv (uses the Python 3.12 pin automatically):
+
+```console
+uv run nox -s docs
+```
+
+2. Build the documentation once:
+>>>>>>> 63d0ba8 (chore: update nox file to use uv backend and upgrade python)
 
 ```console
 uv run nox -s docs -- -r
 ```
 
+<<<<<<< HEAD
 ## Build the package locally
 
 `sphinx-theme-builder` is the build backend. Hatch runs that backend
 and writes the sdist and wheel to `dist/`.
+=======
+This should create a local environment in a `.nox` folder, build the documentation (as specified in the `noxfile.py` configuration), and the output will be in `_build/html`.
+
+To build with a live-reload server that rebuilds when you change files:
+
+```console
+uv run nox -s docs-live
+```
+
+or, if `nox` is already on your PATH:
+
+```console
+nox -s docs-live
+```
+
+## Publish and release workflow
+
+To build the theme's distribution files run:
+>>>>>>> 63d0ba8 (chore: update nox file to use uv backend and upgrade python)
 
 ```bash
 hatch build
