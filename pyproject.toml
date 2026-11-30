@@ -16,7 +16,7 @@ maintainers = [
   { name = "pyOpenSci", email = "pyopensci@pyopensci.org" },
 ]
 
-requires-python = ">=3.9"
+requires-python = ">=3.12"
 dependencies = [
   "pydata-sphinx-theme==0.19.0",
   "sphinx",
@@ -37,8 +37,7 @@ classifiers = [
   "Environment :: Web Environment",
   "Intended Audience :: Developers",
   "Programming Language :: Python :: 3",
-  "Programming Language :: Python :: 3.10",
-  "Programming Language :: Python :: 3.11",
+  "Programming Language :: Python :: 3.12",
   "Operating System :: OS Independent",
   "Topic :: Documentation",
   "Topic :: Software Development :: Documentation",

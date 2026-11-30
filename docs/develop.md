@@ -11,97 +11,91 @@ This theme follows the [`sphinx-theme-builder` filesystem layout](https://sphinx
 
 ## Create a new development environment
 
-### Using Conda or Mamba
+This repository pins **Python 3.12** via `.python-version`.
+[uv](https://docs.astral.sh/uv/) reads that pin and creates the environment.
+[Nox](https://nox.thea.codes/) runs the docs build inside it.
 
-1. If you are a conda or mamba user, create a new environment  
+### Install uv
 
-Note: Mamba is a faster alternative to `conda`.
+Follow the [uv installation instructions](https://docs.astral.sh/uv/getting-started/installation/),
+then open a new terminal and run `uv --version` to confirm it is available.
 
-```bash
-mamba create -n pyos_sphinx python=3.10
-mamba activate pyos_sphinx
-```
-
-### 1.Create a venv Environment with Python 3.10
-
-Alternatively you could create a venv environment.
-To create a virtual environment named my_env, run:
-
-```bash
-python3.10 -m venv my_env
-# Activate on mac / linux
-source my_env/bin/activate
-```
-
-### 2. Clone the repository
-
-To develop this theme locally, clone the repository and install the
-dependencies:
+### Clone the repository
 
 ```bash
 git clone https://github.com/pyOpenSci/pyos-sphinx-theme.git
 cd pyos-sphinx-theme
 ```
 
-### Install the theme in editable mode with development dependencies
-
-```
-pip install -e ".[dev]"
-```
-
 ## Build the theme locally
 
-You can build the documentation for this theme to preview it.
-The easiest way to build the documentation in this repository is to use [the `nox` automation tool](https://nox.thea.codes/), a tool for quickly building environments and running commands within them.
-This ensures that your environment has all the dependencies needed to build the documentation.
+Nox creates a local environment in a `.nox` folder, installs this theme, and
+builds the documentation (as specified in `noxfile.py`). Output is in
+`_build/html`.
 
-To do so, follow these steps:
-
-1. Install `nox` using either pip or pipx.
+Build once:
 
 ```console
-pip install nox
+uv run nox -s docs
 ```
 
-or
+Build with a live-reload server that rebuilds when you change files:
 
 ```console
-pipx install nox
+uv run nox -s docs-live
 ```
 
-1. Build the documentation:
+To force Nox to reinstall session dependencies, pass `-r`:
 
 ```console
-nox -s docs
+uv run nox -s docs -- -r
 ```
 
-This should create a local environment in a `.nox` folder, build the documentation (as specified in the `noxfile.py` configuration), and the output will be in `docs/_build/html`.
+## Build the package locally
 
-To build live documentation that updates when you update local files, run the following command:
-
-```console
-nox -s docs-live
-```
-
-## Publish and release workflow
-
-To build the theme's distribution files run:
+`sphinx-theme-builder` is the build backend. Hatch runs that backend
+and writes the sdist and wheel to `dist/`.
 
 ```bash
 hatch build
 ```
 
-Hatch will store the build distribution files in the `dist/` directory of the cloned repo.
+## Make a release
 
-## Making a release
+Currently to create a release you have to update the version by hand in `src/pyos_sphinx_theme/__init__.py`:
 
-Currently we are using a manual versioning process where you need to
-update the version of the package in our `__init__.py` file. Please
-be sure to do this before cutting a new release on GitHub.
+```python
+__version__ = "0.3"
+```
 
-Once you have updated the version of the package, you are ready to make a release on GitHub.
+`sphinx-theme-builder` reads that file assignment as the version in plain string format.
+ `project.dynamic = ["version"]` in `pyproject.toml`
+is required so the builder takes the version from this string. The same
+value is what Sphinx reports and what these docs show.
 
-A new tagged release will push the newly built theme to PyPI.
+Publishing a GitHub release starts the publish workflow. The tag should
+match `__version__`, such as `v0.3` for `"0.3"`.
+
+1. Update `__version__` and merge that change to `main`.
+2. Publish a GitHub release with the matching tag.
+3. Approve the deploy by opening the `publish-pypi.yml` run in the GitHub Actions
+   tab and approve the `pypi` environment.
+
+Publishing the release runs `.github/workflows/publish-pypi.yml`:
+
+* The `build` job uses the `build` environment. It checks out the repo,
+  sets up Python 3.12, and runs `hatch build`. Hatch is installed on
+  that Python because a newer default breaks `sphinx-theme-builder`.
+* The `publish` job uses the protected `pypi` environment. That
+  environment is the trusted publisher for this package on PyPI. A
+  core maintainer has to approve it before the job uploads `dist/`.
+  The upload runs only for a published release in the pyOpenSci
+  repository.
+* The workflow then attaches the built files to the GitHub release. TODO: i think we can update this as the newer action integrates sigstore directly and it's used in pyosmeta.
+
+A push to `main` builds the package in that workflow and stops before
+publish. Pull requests also run `hatch build` in CI and keep the result
+as a short-lived artifact.
 
 ## Maintain npm dependencies
 

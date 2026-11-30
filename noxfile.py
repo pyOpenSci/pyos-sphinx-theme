@@ -1,12 +1,16 @@
 """Build and preview this theme documentation locally.
 
-To build with a live-server:
+To build once:
 
-    nox -s docs -- live
+    uv run nox -s docs
 
-To re-install dependencies:
+To build with a live-reload server:
 
-    nox -s docs -- -r
+    uv run nox -s docs-live
+
+To force re-install dependencies in a session:
+
+    uv run nox -s docs -- -r
 """
 
 import pathlib
@@ -14,6 +18,8 @@ import pathlib
 import nox
 
 nox.options.reuse_existing_virtualenvs = True
+# Prefer uv for faster session envs; fall back if uv is unavailable.
+nox.options.default_venv_backend = "uv|virtualenv"
 
 ## Sphinx related options
 
@@ -21,8 +27,6 @@ nox.options.reuse_existing_virtualenvs = True
 SOURCE_DIR = pathlib.Path("docs")
 BUILD_DIR = pathlib.Path("_build")
 OUTPUT_DIR = pathlib.Path(BUILD_DIR, "html")
-
-nox.options.reuse_existing_virtualenvs = True
 
 # Sphinx build commands
 SPHINX_BUILD = "sphinx-build"
@@ -66,13 +70,12 @@ def docs_live(session):
     build a different language.
     """
     session.install("-e", ".")
+    session.install("sphinx-autobuild")
     cmd = [SPHINX_AUTO_BUILD, *BUILD_PARAMETERS, SOURCE_DIR, OUTPUT_DIR, *session.posargs]
     for folder in AUTOBUILD_IGNORE:
         cmd.extend(["--ignore", f"*/{folder}/*"])
-    # This part was commented in the previous version of the nox file, keeping the same here
-    # for folder in AUTOBUILD_INCLUDE:
-    #     cmd.extend(["--watch", folder])
     session.run(*cmd)
+
 
 
 @nox.session(name="docs-test")
