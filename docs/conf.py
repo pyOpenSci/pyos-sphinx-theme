@@ -3,7 +3,6 @@
 from pyos_sphinx_theme import __version__
 
 project = "pyOpenSci Sphinx Theme"
-copyright = "2024"
 author = "pyOpenSci"
 master_doc = "index"
 version = __version__
