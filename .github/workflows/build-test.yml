@@ -10,7 +10,7 @@ jobs:
       fail-fast: false
       matrix:
         os: [ ubuntu-latest ]
-        python-version: [ "3.10" ]
+        python-version: [ "3.12" ]
     runs-on: ${{ matrix.os }}
     steps:
       - uses: actions/checkout@v7.0.1
@@ -66,7 +66,7 @@ jobs:
       - name: Setup Python
         uses: actions/setup-python@v7.1.0
         with:
-          python-version: "3.9"
+          python-version: "3.12"
           cache: "pip"
           cache-dependency-path: pyproject.toml
 
@@ -76,7 +76,9 @@ jobs:
 
       - name: Install Hatch
         run: |
-          pipx install hatch
+          # Pin Hatch to the job Python so pipx does not install on a
+          # newer default (e.g. 3.14) that breaks sphinx-theme-builder.
+          pipx install --python "${{ env.pythonLocation }}/bin/python" hatch
           pip list
 
       - name: Build package using Hatch

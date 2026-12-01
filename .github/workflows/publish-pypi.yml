@@ -29,10 +29,12 @@ jobs:
       - name: Setup Python
         uses: actions/setup-python@v7.1.0
         with:
-          python-version: "3.10"
+          python-version: "3.12"
       - name: Install Hatch
         run: |
-          pipx install hatch
+          # Pin Hatch to the job Python so pipx does not install on a
+          # newer default that breaks sphinx-theme-builder.
+          pipx install --python "${{ env.pythonLocation }}/bin/python" hatch
           pip list
 
       - name: Build package using Hatch
