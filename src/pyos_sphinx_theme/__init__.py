@@ -17,6 +17,11 @@ LOGGER = logging.getLogger(__name__)
 THIS_PATH = Path(__file__).parent.resolve()
 THEME_PATH = THIS_PATH / "theme" / "pyos_sphinx_theme"
 TEMPLATE_PATH = THEME_PATH / "templates"
+# White logo for the brand-purple header (matches the Hugo site).
+LOGO_WHITE = str(
+    (THEME_PATH / "static" / "images" / "logo-white.png").absolute()
+).replace("\\", "/")
+# Keep the older light/dark assets available for social cards etc.
 LOGO_LIGHT = str(
     (THEME_PATH / "static" / "images" / "logo-light-mode.png").absolute()
 ).replace("\\", "/")
@@ -68,13 +73,24 @@ def update_config(app):
         ]
 
     if "logo" not in theme_options:
+        # Header is brand purple, so always use the white logo.
         theme_options["logo"] = {
-            "image_dark": LOGO_DARK,
-            "image_light": LOGO_LIGHT,
+            "image_dark": LOGO_WHITE,
+            "image_light": LOGO_WHITE,
         }
 
     if "header_links_before_dropdown" not in theme_options:
         theme_options["header_links_before_dropdown"] = 4
+
+    # Dark mode is disabled for phase 1 of branding. Force light mode as
+    # the default and hide the light/dark/auto theme switcher so
+    # consuming sites get a light-only experience that matches the
+    # Hugo site. Revisit when dark mode branding is scoped.
+    if "default_mode" not in app.config.html_context:
+        app.config.html_context["default_mode"] = "light"
+
+    if "navbar_end" not in theme_options:
+        theme_options["navbar_end"] = ["navbar-icon-links"]
 
     # Social previews config
     social_cards = getattr(app.config, "ogp_social_cards", None) or {}

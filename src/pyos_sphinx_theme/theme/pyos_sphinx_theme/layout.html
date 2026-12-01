@@ -1,0 +1,12 @@
+{# Force light mode: clear any stored dark/auto preference before PST's
+   blocking script reads localStorage. Dark mode is disabled for phase 1. #}
+{% extends "pydata_sphinx_theme/layout.html" %}
+{%- block css %}
+  <script data-cfasync="false">
+    localStorage.setItem("mode", "light");
+    localStorage.setItem("theme", "light");
+    document.documentElement.dataset.mode = "light";
+    document.documentElement.dataset.theme = "light";
+  </script>
+  {{ super() }}
+{%- endblock %}
