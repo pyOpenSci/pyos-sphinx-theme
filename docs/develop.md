@@ -69,7 +69,7 @@ or
 pipx install nox
 ```
 
-2. Build the documentation:
+1. Build the documentation:
 
 ```console
 nox -s docs
@@ -103,35 +103,27 @@ Once you have updated the version of the package, you are ready to make a releas
 
 A new tagged release will push the newly built theme to PyPI.
 
-## Maintain GitHub Actions
+## Maintain npm dependencies
 
-Workflows live in `.github/workflows/`. We use GitHub's [workflow dependency lockfile](https://gh.io/actions-lockfile) (`.github/workflows/actions.lock`) so every action resolves to a known commit, including transitive dependencies.
-
-Do **not** edit `actions.lock` by hand. Generate and update it with the [`gh actions-lock`](https://github.com/github/gh-actions-lock) CLI extension.
-
-### Install the extension
-
-```bash
-gh extension install github/gh-actions-lock
-```
-
-### After you change a workflow
-
-1. Prefer precise tags (for example `actions/checkout@v7.0.1`) over floating refs like `@master` or `@main`.
-2. Refresh the lockfile:
+We use `sass` (via `package.json`) to compile theme CSS. GitHub Dependabot
+watches the npm lockfile and opens PRs when updates or security fixes are
+available. You can also refresh dependencies locally when alerts appear on
+push or use the
+[Dependabot alerts](https://github.com/pyOpenSci/pyos-sphinx-theme/security/dependabot)
+tab.
 
 ```bash
-gh actions-lock
+# Bump the direct dependency and refresh package-lock.json
+npm install sass@latest
+
+# Confirm transitive packages are patched, then rebuild CSS
+npm audit
+npm run build
 ```
 
-3. Confirm the lockfile still matches the workflows:
+Commit both `package.json` and `package-lock.json` (and any rebuilt CSS under
+`src/pyos_sphinx_theme/theme/` if the build changed tracked files).
 
-```bash
-gh actions-lock --verify
-```
-
-CI runs that same verify step on pull requests (see the **GitHub Actions Security** job in `.github/workflows/build.yml`).
-
-### Dependabot updates
-
-Dependabot opens PRs when action versions change. In those PRs, re-run `gh actions-lock` so `actions.lock` stays in sync, then commit both the workflow and lockfile changes together.
+If `npm audit` still reports issues after updating `sass`, pin patched
+transitive versions with an `overrides` block in `package.json`, then run
+`npm install` again.

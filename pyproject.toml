@@ -3,7 +3,7 @@ requires = ["sphinx-theme-builder @ https://github.com/pradyunsg/sphinx-theme-bu
 build-backend = "sphinx_theme_builder"
 
 [tool.sphinx-theme-builder]
-node-version = "22.9.0"
+node-version = "24.23.0"
 theme-name = "pyos_sphinx_theme"
 
 [project]

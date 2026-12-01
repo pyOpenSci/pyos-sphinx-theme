@@ -15,6 +15,22 @@ updates:
           - "*"
     commit-message:
       prefix: "chore"
+      include: "scope"
+  - package-ecosystem: "npm"
+    directory: "/"
+    schedule:
+      interval: "weekly"
+    open-pull-requests-limit: 10
+    labels:
+      - "maintenance"
+      - "dependencies"
+    groups:
+      npm:
+        patterns:
+          - "*"
+    commit-message:
+      prefix: "chore"
+      include: "scope"
   - package-ecosystem: "github-actions"
     directory: "/"
     schedule:
@@ -29,3 +45,4 @@ updates:
           - "*"
     commit-message:
       prefix: "chore"
+      include: "scope"
