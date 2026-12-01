@@ -1,10 +1,10 @@
 .pyos-table {
   & th.head,
   .pyos-table th.head.stub {
-    background-color: #33205c !important;
+    background-color: var(--color-brand) !important;
 
     & p {
-      color: #fff;
+      color: var(--color-text-on-dark);
     }
   }
   & th.stub {
@@ -19,14 +19,6 @@
 
 td,
 th {
-  border: 1px solid #ccc; /* Light gray border */
+  border: 1px solid var(--color-border);
   padding: 8px; /* Add some padding for better readability */
-}
-
-@media (prefers-color-scheme: dark) {
-  td:not(.row-header):nth-child(1) {
-    background-color: var(--pst-color-tbl-row); /* Adjust the dark mode color */
-    color: #ffffff; /* Adjust the text color for better contrast */
-    font-weight: 500;
-  }
 }
