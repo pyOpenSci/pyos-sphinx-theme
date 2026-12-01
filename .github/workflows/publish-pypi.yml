@@ -16,7 +16,7 @@ jobs:
     environment: build
     steps:
       - name: Checkout
-        uses: actions/checkout@v7
+        uses: actions/checkout@v7.0.1
         with:
           # This fetch element is only important if you are use SCM based
           # versioning (that looks at git tags to gather the version)
@@ -27,12 +27,14 @@ jobs:
         run: git fetch origin 'refs/tags/*:refs/tags/*'
 
       - name: Setup Python
-        uses: actions/setup-python@v7
+        uses: actions/setup-python@v7.1.0
         with:
-          python-version: "3.10"
+          python-version: "3.12"
       - name: Install Hatch
         run: |
-          pipx install hatch
+          # Pin Hatch to the job Python so pipx does not install on a
+          # newer default that breaks sphinx-theme-builder.
+          pipx install --python "${{ env.pythonLocation }}/bin/python" hatch
           pip list
 
       - name: Build package using Hatch
@@ -43,7 +45,7 @@ jobs:
           ls -lh dist/
       # Store an artifact of the build to use in the publish step below
       - name: Store the distribution packages
-        uses: actions/upload-artifact@v7
+        uses: actions/upload-artifact@v7.0.2
         with:
           name: python-package-distributions
           path: dist/
@@ -62,7 +64,7 @@ jobs:
     steps:
       # Version 4 doesn't support github enterprise yet
       - name: Download all the dists
-        uses: actions/download-artifact@v8
+        uses: actions/download-artifact@v8.0.2
         with:
           name: python-package-distributions
           path: dist/
@@ -84,7 +86,7 @@ jobs:
       id-token: write  # this permission is mandatory for sigstore
     steps:
     - name: Download all the dists
-      uses: actions/download-artifact@v8
+      uses: actions/download-artifact@v8.0.2
       with:
         name: python-package-distributions
         path: dist/
