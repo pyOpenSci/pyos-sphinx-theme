@@ -69,7 +69,7 @@ or
 pipx install nox
 ```
 
-2. Build the documentation:
+1. Build the documentation:
 
 ```console
 nox -s docs
@@ -85,20 +85,81 @@ nox -s docs-live
 
 ## Publish and release workflow
 
-To build the theme's distribution files run:
+This theme uses Hatch to build distribution files. Version numbers come from
+git tags via `hatch-vcs` (same pattern as pyosMeta). Do not bump a version by
+hand in source — create a git tag when you release.
+
+### Build a local package
+
+To build an `sdist` and wheel locally:
 
 ```bash
 hatch build
 ```
 
-Hatch will store the build distribution files in the `dist/` directory of the cloned repo.
+Hatch writes the files to `dist/`. The version in those filenames comes from
+the latest git tag, so fetch tags before building if you want an accurate
+local version:
 
-## Making a release
+```bash
+git fetch --tags
+```
 
-Currently we are using a manual versioning process where you need to
-update the version of the package in our `__init__.py` file. Please
-be sure to do this before cutting a new release on GitHub.
+`hatch-vcs` may generate `src/pyos_sphinx_theme/_version.py` during the build.
+Do not commit that file.
 
-Once you have updated the version of the package, you are ready to make a release on GitHub.
+### Package versioning
 
-A new tagged release will push the newly built theme to PyPI.
+We follow [semantic versioning](https://semver.org/):
+
+* MAJOR — incompatible API or theme changes
+* MINOR — backward-compatible features
+* PATCH — backward-compatible bug fixes
+
+### How to make a release to PyPI
+
+The publish workflow builds on every push to `main` (to keep the distribution
+valid) and publishes to PyPI only when you publish a GitHub Release.
+
+1. Agree with other maintainers on the next version (for example `v0.4.0`).
+2. Open a pull request that updates `CHANGELOG.md`:
+   * Move unreleased items into Added / Fixed / Changed as needed
+   * Add the version heading and date
+   * List contributors with GitHub handles
+3. Merge the changelog PR after review.
+4. On GitHub, open **Releases** → **Draft a new release**. Create a tag with a
+   leading `v` to match existing tags (for example `v0.4.0`). Paste the
+   changelog section into the release body, or use **Generate release notes**.
+5. Click **Publish release**. That starts
+   `.github/workflows/publish-pypi.yml`, which builds the wheel and sdist.
+6. Approve the deploy step if prompted. Publishing uses the GitHub `pypi`
+   environment and PyPI trusted publishing. Only maintainers who can approve
+   that environment can complete the deploy.
+
+After approval, the theme is on PyPI and Sigstore signatures are attached to
+the GitHub Release.
+
+## Maintain npm dependencies
+
+We use `sass` (via `package.json`) to compile theme CSS. GitHub Dependabot
+watches the npm lockfile and opens PRs when updates or security fixes are
+available. You can also refresh dependencies locally when alerts appear on
+push or use the
+[Dependabot alerts](https://github.com/pyOpenSci/pyos-sphinx-theme/security/dependabot)
+tab.
+
+```bash
+# Bump the direct dependency and refresh package-lock.json
+npm install sass@latest
+
+# Confirm transitive packages are patched, then rebuild CSS
+npm audit
+npm run build
+```
+
+Commit both `package.json` and `package-lock.json` (and any rebuilt CSS under
+`src/pyos_sphinx_theme/theme/` if the build changed tracked files).
+
+If `npm audit` still reports issues after updating `sass`, pin patched
+transitive versions with an `overrides` block in `package.json`, then run
+`npm install` again.
