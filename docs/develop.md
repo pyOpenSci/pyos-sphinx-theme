@@ -102,3 +102,36 @@ be sure to do this before cutting a new release on GitHub.
 Once you have updated the version of the package, you are ready to make a release on GitHub.
 
 A new tagged release will push the newly built theme to PyPI.
+
+## Maintain GitHub Actions
+
+Workflows live in `.github/workflows/`. We use GitHub's [workflow dependency lockfile](https://gh.io/actions-lockfile) (`.github/workflows/actions.lock`) so every action resolves to a known commit, including transitive dependencies.
+
+Do **not** edit `actions.lock` by hand. Generate and update it with the [`gh actions-lock`](https://github.com/github/gh-actions-lock) CLI extension.
+
+### Install the extension
+
+```bash
+gh extension install github/gh-actions-lock
+```
+
+### After you change a workflow
+
+1. Prefer precise tags (for example `actions/checkout@v7.0.1`) over floating refs like `@master` or `@main`.
+2. Refresh the lockfile:
+
+```bash
+gh actions-lock
+```
+
+3. Confirm the lockfile still matches the workflows:
+
+```bash
+gh actions-lock --verify
+```
+
+CI runs that same verify step on pull requests (see the **GitHub Actions Security** job in `.github/workflows/build.yml`).
+
+### Dependabot updates
+
+Dependabot opens PRs when action versions change. In those PRs, re-run `gh actions-lock` so `actions.lock` stays in sync, then commit both the workflow and lockfile changes together.
