@@ -15,5 +15,5 @@ include web-compile-config.yml
 
 include pyos_sphinx_theme/theme.conf
 recursive-include pyos_sphinx_theme *.html
-recursive-include pyos_sphinx_theme/static *.js *.png *.css *.svg
+recursive-include pyos_sphinx_theme/static *.js *.png *.css *.svg *.woff2
 exclude jsons
