@@ -102,9 +102,7 @@ as a short-lived artifact.
 We use `sass` (via `package.json`) to compile theme CSS. GitHub Dependabot
 watches the npm lockfile and opens PRs when updates or security fixes are
 available. You can also refresh dependencies locally when alerts appear on
-push or use the
-[Dependabot alerts](https://github.com/pyOpenSci/pyos-sphinx-theme/security/dependabot)
-tab.
+push or in the Dependabot alerts tab.
 
 ```bash
 # Bump the direct dependency and refresh package-lock.json
