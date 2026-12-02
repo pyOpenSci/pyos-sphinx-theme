@@ -1,59 +1,119 @@
+/*
+ * Brand tokens mirrored from the pyOpenSci Hugo site.
+ * Source of truth: pyopensci.github.io/hugo.toml [params.theme.colors]
+ * Keep these two in sync when the Hugo palette changes.
+ */
 :root {
-  --pyos-color-primary: #703c87;
-  --pyos-color-secondary: #8045e5;
-  --pyos-color-secondary-highlight: #591bc2;
-  --pyos-color-tertiary: #a66c98;
-  --pyos-color-dark: #542568;
-  --pyos-color-light: #daabcf;
+  /* Brand: nav, h1/h2, primary buttons */
+  --color-brand: #33205c;
+  --color-brand-hover: #542668;
+  --color-brand-outline: #735fab;
+  --color-brand-tint: #bab3d4;
 
-  /* Darkmode Adjustments*/
-  --pyos-dm-color-primary: #c483e0;
+  /* Section backgrounds */
+  --color-section-light-bg: #e1dfed;
+  --color-section-dark-bg: #19112d;
 
-  /* Fonts (overrides base theme) */
+  /* Action: teal links, secondary accents */
+  --color-action: #2e6060;
+  --color-action-dark: #142929;
+  --color-action-light: #d6e3e3;
+
+  /* Highlights / accent */
+  --color-highlight: #f1e0a6;
+  --color-accent: #42213d;
+  --color-accent-light: #e4b8c6;
+  --color-cta: #71b3b5;
+
+  /* Text and surfaces */
+  --color-page-bg: #f9fafb;
+  --color-surface: #ffffff;
+  --color-text-on-dark: #ffffff;
+  --color-border: #e5e7eb;
+  --color-text-muted: #4b5563;
+  --color-text: #374151;
+  --color-text-strong: #111827;
+
+  /* Links */
+  --color-link-hover: #1f4345;
+  --color-link-on-dark: #2dd4bf;
+
+  /* Callout boxes */
+  --color-callout-info: #53354f;
+  --color-callout-success: #71b3b5;
+  --color-callout-warning: #e4b8c6;
+  --color-callout-danger: #f1e0a6;
+  --color-callout-note: #cae4e4;
+
+  /* Fonts: H1-H4 Poppins, body Nunito Sans (overrides pydata defaults) */
   --pst-font-family-heading: "Poppins", sans-serif;
-  --pst-font-family-base: "Poppins", sans-serif;
-  --pyos-font-family-h1: "Itim", serif;
+  --pst-font-family-base: "Nunito Sans", sans-serif;
+
+  /* h1/h2 color, used by base/_typography.scss */
+  --pyos-heading-color: var(--color-brand);
 }
 
-html[data-theme="light"] {
-  --pst-color-primary: var(--pyos-color-primary);
-  --pst-color-primary-text: #fff;
-  --pst-color-primary-highlight: #053f49;
+/*
+ * Light palette only. Apply to both data-theme values so a stale
+ * localStorage "dark" preference cannot restyle the page while JS
+ * forces light mode (see layout.html).
+ */
+html[data-theme="light"],
+html[data-theme="dark"] {
+
+  /* Primary = brand purple */
+  --pst-color-primary: var(--color-brand);
+  --pst-color-primary-bg: var(--color-brand-tint);
+  --pst-color-primary-text: var(--color-text-on-dark);
+  --pst-color-primary-highlight: var(--color-brand-hover);
   --sd-color-primary: var(--pst-color-primary);
   --sd-color-primary-text: var(--pst-color-primary-text);
   --sd-color-primary-highlight: var(--pst-color-primary-highlight);
-  --sd-color-primary-bg: #d0ecf1;
-  --sd-color-primary-bg-text: #14181e;
-  --pst-color-secondary: var(--pyos-color-secondary);
-  --pst-color-secondary-text: #fff;
-  --pst-color-secondary-highlight: var(--pyos-color-secondary-highlight);
+  --sd-color-primary-bg: var(--pst-color-primary-bg);
+  --sd-color-primary-bg-text: var(--color-text-strong);
+
+  /* Secondary = teal action color */
+  --pst-color-secondary: var(--color-action);
+  --pst-color-secondary-bg: var(--color-action-light);
+  --pst-color-secondary-text: var(--color-text-on-dark);
+  --pst-color-secondary-highlight: var(--color-action-dark);
   --sd-color-secondary: var(--pst-color-secondary);
   --sd-color-secondary-text: var(--pst-color-secondary-text);
   --sd-color-secondary-highlight: var(--pst-color-secondary-highlight);
-  --sd-color-secondary-bg: #e0c7ff;
-  --sd-color-secondary-bg-text: #14181e;
-  --pst-color-success: #00843f;
-  --pst-color-success-text: #fff;
-  --pst-color-success-highlight: #00381a;
-  --sd-color-success: var(--pst-color-success);
-  --sd-color-success-text: var(--pst-color-success-text);
-  --sd-color-success-highlight: var(--pst-color-success-highlight);
-  --sd-color-success-bg: #d6ece1;
-  --sd-color-success-bg-text: #14181e;
-  --pst-color-info: #a66c98; /* general admonition */
-  --pst-color-info-bg: #eac8e2;
-  --pst-color-tbl-row: #f5f1ff;
-  --pst-heading-color: var(--pyos-color-dark);
-  --pyos-h1-color: var(--pyos-color-dark);
-}
+  --sd-color-secondary-bg: var(--pst-color-secondary-bg);
+  --sd-color-secondary-bg-text: var(--color-text-strong);
 
-html[data-theme="dark"] {
-  --pst-color-info-bg: #400f59;
-  --pst-color-primary: var(--pyos-dm-color-primary);
-  --pst-color-link: var(--pyos-color-light);
-  --pst-color-link-hover: var(--pyos-dm-color-primary);
-  --pst-color-tbl-row: #2e2e2e;
-  --pyos-h1-color: var(--pyos-color-light);
+  /* Links */
+  --pst-color-link: var(--color-action);
+  --pst-color-link-hover: var(--color-link-hover);
+
+  /* Admonitions, mapped from the Hugo callout tokens */
+  --pst-color-info: var(--color-callout-info);
+  --pst-color-info-bg: var(--color-callout-note);
+  --pst-color-success: var(--color-callout-success);
+  --pst-color-success-bg: var(--color-action-light);
+  --pst-color-warning: var(--color-accent);
+  --pst-color-warning-bg: var(--color-callout-warning);
+  --pst-color-danger: var(--color-accent);
+  --pst-color-danger-bg: var(--color-callout-danger);
+  --sd-color-success: var(--pst-color-success);
+  --sd-color-success-text: var(--color-text-on-dark);
+  --sd-color-success-highlight: var(--color-action-dark);
+  --sd-color-success-bg: var(--pst-color-success-bg);
+  --sd-color-success-bg-text: var(--color-text-strong);
+
+  /* Page background, surfaces, text */
+  --pst-color-background: var(--color-page-bg);
+  --pst-color-on-background: var(--color-surface);
+  --pst-color-surface: var(--color-surface);
+  --pst-color-on-surface: var(--color-text-strong);
+  --pst-color-text-base: var(--color-text);
+  --pst-color-heading: var(--color-text-strong);
+  --pst-color-border: var(--color-border);
+  --pst-color-target: var(--color-highlight);
+
+  /* Table header / row accents (pyos-table in contents/_tables.scss) */
+  --pst-color-tbl-row: var(--color-brand-tint);
 }
 
 // Layout

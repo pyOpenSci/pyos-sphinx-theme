@@ -1,6 +1,7 @@
 {
   "scripts": {
-    "build": "sass src/pyos_sphinx_theme/assets/styles/pyos-sphinx-theme.scss src/pyos_sphinx_theme/theme/pyos_sphinx_theme/static/styles/pyos-sphinx-theme.css"
+    "build": "sass src/pyos_sphinx_theme/assets/styles/pyos-sphinx-theme.scss src/pyos_sphinx_theme/theme/pyos_sphinx_theme/static/styles/pyos-sphinx-theme.css && npm run copy-fonts",
+    "copy-fonts": "node -e \"require('fs').cpSync('src/pyos_sphinx_theme/assets/styles/fonts', 'src/pyos_sphinx_theme/theme/pyos_sphinx_theme/static/styles/fonts', {recursive: true, filter: (src) => !src.endsWith('.scss')})\""
   },
   "dependencies": {
     "sass": "^1.43.4"
