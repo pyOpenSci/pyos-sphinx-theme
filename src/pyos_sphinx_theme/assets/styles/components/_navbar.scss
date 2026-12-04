@@ -112,3 +112,184 @@
     }
   }
 }
+
+/* pyOpenSci site nav (templates/pyos-site-nav.html).
+ * Purple header: white links, white 3px underline on the active item,
+ * teal underline on hover/focus (pattern above), white dropdown panels.
+ * Mobile drawer: dark text on white, groups are <details> lists.
+ */
+.bd-header .pyos-site-nav {
+  ul.navbar-nav > li.nav-item > .nav-link,
+  ul.navbar-nav > li.nav-item > .dropdown-toggle {
+    /* Reserve the underline space so the active state doesn't shift the
+     * layout */
+    border-bottom: max(3px, 0.1875rem, 0.12em) solid transparent;
+    border-radius: 0;
+
+    /* PyData draws its hover/current underline on ::before; we use the
+     * border above for the active item only. */
+    &::before {
+      border-bottom: none !important;
+    }
+
+    /* Hover and open: teal text, no underline (Hugo `.site-nav__link`) */
+    &:hover,
+    &[aria-expanded="true"] {
+      color: var(--color-link-on-dark) !important;
+      border-bottom-color: transparent;
+      box-shadow: none;
+    }
+
+    &:focus-visible {
+      box-shadow: none;
+      outline: max(3px, 0.1875rem) solid var(--color-link-on-dark);
+      outline-offset: 2px;
+    }
+  }
+
+  /* Chevron instead of Bootstrap's caret; flips when open, like Hugo */
+  ul.navbar-nav > li.nav-item > .dropdown-toggle {
+    display: flex;
+    align-items: center;
+    gap: 0.5rem;
+
+    &::after {
+      display: none;
+    }
+
+    i {
+      font-size: 0.75rem;
+      transition: transform 0.2s; /* same as Hugo; no transition token */
+    }
+
+    &[aria-expanded="true"] i {
+      transform: rotate(180deg);
+    }
+  }
+
+  /* Active item: white underline */
+  ul.navbar-nav > li.nav-item.current > .nav-link,
+  ul.navbar-nav > li.nav-item.current > .dropdown-toggle {
+    border-bottom-color: var(--color-text-on-dark);
+  }
+
+  /* Dropdown panel: neatly below the link (Hugo `.site-nav__dropdown-menu`) */
+  ul.navbar-nav > li.nav-item.dropdown {
+    position: relative;
+
+    > .dropdown-menu {
+      position: absolute;
+      top: calc(100% + 0.5rem);
+      left: 0;
+      margin: 0;
+      padding: 0.5rem 0;
+      min-width: 200px;
+      border-radius: var(--bs-border-radius-lg);
+      box-shadow: 0 10px 15px -3px rgba(0, 0, 0, 0.1);
+
+      li {
+        width: 100%;
+      }
+
+      a.nav-link.dropdown-item {
+        display: block;
+        padding: 0.75rem 1rem;
+        font-size: 1rem;
+        font-weight: 500;
+        color: var(--color-text-strong) !important;
+        text-decoration: none;
+        border-radius: var(--bs-border-radius-sm);
+        background-color: transparent;
+
+        /* PyData underlines nav links on hover; Hugo doesn't */
+        &::before {
+          display: none;
+        }
+
+        &:hover,
+        &:focus {
+          color: var(--color-text-strong) !important;
+          background-color: var(--color-border) !important;
+          text-decoration: none;
+        }
+
+        &:focus-visible {
+          outline: max(3px, 0.1875rem) solid var(--color-brand);
+          outline-offset: calc(-1 * max(3px, 0.1875rem));
+          box-shadow: none;
+        }
+      }
+    }
+  }
+
+  /* Desktop: open on hover too, like the Hugo header. Keyboard users use
+   * Bootstrap's toggle (Enter/Space, arrow keys, Escape). */
+  @media (hover: hover) and (min-width: $breakpoint-lg) {
+    ul.navbar-nav > li.nav-item.dropdown:hover {
+      > .dropdown-menu {
+        display: block;
+      }
+
+      > .dropdown-toggle {
+        color: var(--color-link-on-dark) !important;
+
+        i {
+          transform: rotate(180deg);
+        }
+      }
+    }
+
+    /* Invisible bridge over the gap so the menu stays open while the
+     * pointer moves from the button to the menu. */
+    ul.navbar-nav > li.nav-item.dropdown > .dropdown-menu::before {
+      content: "";
+      position: absolute;
+      top: -0.5rem;
+      left: 0;
+      right: 0;
+      height: 0.5rem;
+    }
+  }
+}
+
+/* Mobile drawer (PyData renders navbar_center items here below lg) */
+.sidebar-header-items .pyos-site-nav {
+  .pyos-site-nav__summary {
+    display: list-item; /* keep the native disclosure marker */
+    cursor: pointer;
+    color: var(--color-text-strong);
+    font-weight: 600;
+
+    &:hover {
+      color: var(--color-brand);
+    }
+
+    &:focus-visible {
+      outline: max(3px, 0.1875rem) solid var(--color-brand);
+      outline-offset: 2px;
+      box-shadow: none;
+    }
+  }
+
+  .pyos-site-nav__group.current > details > .pyos-site-nav__summary {
+    color: var(--color-brand);
+  }
+
+  .pyos-site-nav__children {
+    list-style: none;
+
+    a.nav-link {
+      color: var(--color-text);
+
+      &:hover {
+        color: var(--color-brand);
+      }
+
+      &:focus-visible {
+        outline: max(3px, 0.1875rem) solid var(--color-brand);
+        outline-offset: 2px;
+        box-shadow: none;
+      }
+    }
+  }
+}

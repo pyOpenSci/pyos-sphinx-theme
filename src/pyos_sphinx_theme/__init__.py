@@ -1,9 +1,13 @@
 """A lightweight theme for pyOpenSci."""
 
+import copy
 from datetime import datetime
 from pathlib import Path
 
-from pydata_sphinx_theme.utils import config_provided_by_user
+from pydata_sphinx_theme.utils import (
+    config_provided_by_user,
+    get_theme_options_dict,
+)
 
 # from sphinx_book_theme import hash_assets_for_files
 from sphinx.util import logging
@@ -40,11 +44,101 @@ PYOPENSCI_PYTHON_PACKAGE_GUIDE = str(
     ).absolute()
 ).replace("\\", "/")
 
+PYOS_SITE_URL = "https://www.pyopensci.org"
+
+# Mirrored from pyopensci.github.io hugo.toml [[menu.main]]; keep in sync.
+# Same order, labels and children; relative Hugo URLs made absolute.
+# `external: true` matches `[menu.main.params] external = true` in Hugo.
+PYOS_SITE_NAV = [
+    {
+        "name": "Peer Review",
+        "children": [
+            {
+                "name": "About peer review",
+                "url": f"{PYOS_SITE_URL}/about-peer-review/",
+            },
+            {
+                "name": "How to submit a package",
+                "url": f"{PYOS_SITE_URL}/how-to-submit-a-package-to-pyopensci/",
+            },
+            {
+                "name": "Community partners",
+                "url": f"{PYOS_SITE_URL}/partners/",
+            },
+            {
+                "name": "Accepted packages",
+                "url": f"{PYOS_SITE_URL}/python-packages/",
+            },
+            {
+                "name": "Peer review guide",
+                "url": f"{PYOS_SITE_URL}/software-peer-review/",
+                "external": True,
+            },
+        ],
+    },
+    {
+        "name": "Packaging",
+        "children": [
+            {
+                "name": "Packaging resources",
+                "url": f"{PYOS_SITE_URL}/python-packaging-science/",
+            },
+            {
+                "name": "Our packages",
+                "url": f"{PYOS_SITE_URL}/python-packages/",
+            },
+            {
+                "name": "Package Guidebook",
+                "url": f"{PYOS_SITE_URL}/python-package-guide/",
+                "external": True,
+            },
+        ],
+    },
+    {
+        "name": "Learn",
+        "children": [
+            {"name": "For Learners", "url": f"{PYOS_SITE_URL}/learn/"},
+            {
+                "name": "For Universities & Labs",
+                "url": f"{PYOS_SITE_URL}/learn-universities-labs/",
+            },
+            {"name": "Blog", "url": f"{PYOS_SITE_URL}/blog/"},
+            {"name": "Events", "url": f"{PYOS_SITE_URL}/events/"},
+        ],
+    },
+    {
+        "name": "Community",
+        "children": [
+            {
+                "name": "Our Community",
+                "url": f"{PYOS_SITE_URL}/our-community/",
+            },
+            {
+                "name": "Handbook",
+                "url": f"{PYOS_SITE_URL}/handbook/",
+                "external": True,
+            },
+        ],
+    },
+    {
+        "name": "Support Us",
+        "children": [
+            {
+                "name": "Ways to Give",
+                "url": f"{PYOS_SITE_URL}/ways-to-give/",
+            },
+            {"name": "Volunteer", "url": f"{PYOS_SITE_URL}/volunteer/"},
+        ],
+    },
+]
+
 
 def update_config(app):
     """Update the Sphinx config with theme-specific options."""
-    # These are the theme options that will be used in the build
-    theme_options = app.config.html_theme_options
+    # These are the theme options that will be used in the build.
+    # Use PyData's helper so changes reach the page context
+    # (`app.builder.theme_options`, falling back to the config).
+    theme_options = get_theme_options_dict(app)
 
     # add icons to the navbar
     if "icon_links" not in theme_options:
@@ -56,21 +150,10 @@ def update_config(app):
             },
         ]
 
-    if "external_links" not in theme_options:
-        theme_options["external_links"] = [
-            {
-                "url": "https://www.pyopensci.org",
-                "name": "pyOpenSci Website",
-            },
-            {
-                "url": "https://www.pyopensci.org/software-peer-review",
-                "name": "Peer Review Guide",
-            },
-            {
-                "url": "https://pyopensci.org/handbook",
-                "name": "Handbook",
-            },
-        ]
+    # The pyOpenSci site nav replaces the old `external_links` default.
+    # Set `pyos_site_nav: []` to hide it.
+    if "pyos_site_nav" not in theme_options:
+        theme_options["pyos_site_nav"] = copy.deepcopy(PYOS_SITE_NAV)
 
     if "logo" not in theme_options:
         # Header is brand purple, so always use the white logo.
@@ -78,6 +161,13 @@ def update_config(app):
             "image_dark": LOGO_WHITE,
             "image_light": LOGO_WHITE,
         }
+
+    # Logo links to the main pyOpenSci site, like the Hugo header.
+    # Only set it if the user hasn't given a logo link of their own.
+    if not theme_options.get("logo_link") and not (
+        theme_options.get("logo") or {}
+    ).get("link"):
+        theme_options["logo_link"] = PYOS_SITE_URL
 
     if "header_links_before_dropdown" not in theme_options:
         theme_options["header_links_before_dropdown"] = 4
@@ -88,6 +178,15 @@ def update_config(app):
     # Hugo site. Revisit when dark mode branding is scoped.
     if "default_mode" not in app.config.html_context:
         app.config.html_context["default_mode"] = "light"
+
+    # Header slots: logo | pyOpenSci site nav | search, icon links.
+    # `navbar_persistent` keeps PyData's default (`search-button-field`),
+    # which PyData already drops when `disable_search` is set.
+    if "navbar_start" not in theme_options:
+        theme_options["navbar_start"] = ["navbar-logo"]
+
+    if "navbar_center" not in theme_options:
+        theme_options["navbar_center"] = ["pyos-site-nav"]
 
     if "navbar_end" not in theme_options:
         theme_options["navbar_end"] = ["navbar-icon-links"]
