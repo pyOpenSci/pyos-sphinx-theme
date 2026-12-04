@@ -1,0 +1,78 @@
+{#
+  pyOpenSci site nav: the same menu as the pyopensci.org header.
+
+  Renders theme option `pyos_site_nav`, a list of
+  `{"name": ..., "url": ..., "children": [...], "external": bool}`.
+  Items with `children` become dropdowns; `external: true` opens the link
+  in a new tab and adds PyData's external-link icon (`nav-external`).
+  Theme option `pyos_site_nav_active` names the top-level item to mark
+  as current. Set `pyos_site_nav: []` to render nothing.
+
+  Uses PyData's header nav markup (`navbar-nav` / `nav-item` / `nav-link`
+  and a Bootstrap dropdown, as in `generate_header_nav_html`).
+
+  PyData also renders `navbar_center` items in the mobile drawer
+  (`sections/sidebar-primary.html`) and sets
+  `theme_header_links_before_dropdown=999` there to turn dropdowns off.
+  We use the same signal: in the drawer each group is a native
+  <details> list instead of a dropdown.
+#}
+{%- macro site_nav_link(link, classes) -%}
+  <a class="{{ classes }}{% if link.get('external') %} nav-external{% endif %}" href="{{ link.url | e }}"
+    {%- if link.get('external') %} target="_blank" rel="noopener noreferrer" aria-label="{{ link.name | e }} (opens in new tab)"{% endif %}>
+    {{ link.name | e }}
+  </a>
+{%- endmacro %}
+{%- set site_nav = theme_pyos_site_nav if theme_pyos_site_nav is sequence and theme_pyos_site_nav is not string else [] %}
+{%- if site_nav %}
+{%- set in_drawer = (theme_header_links_before_dropdown | int(0)) >= 999 %}
+{%- set active_name = (theme_pyos_site_nav_active or "") | lower %}
+
+<nav class="pyos-site-nav" aria-label="pyOpenSci site">
+  <ul class="bd-navbar-elements navbar-nav">
+    {%- for item in site_nav %}
+    {%- set is_active = active_name and (item.name | lower) == active_name %}
+    {%- if item.get('children') %}
+      {%- if in_drawer %}
+    <li class="nav-item pyos-site-nav__group{% if is_active %} current active{% endif %}">
+      <details{% if is_active %} open{% endif %}>
+        <summary class="nav-link pyos-site-nav__summary">{{ item.name | e }}</summary>
+        <ul class="pyos-site-nav__children">
+          {%- for child in item.children %}
+          <li class="nav-item">{{ site_nav_link(child, "nav-link") }}</li>
+          {%- endfor %}
+        </ul>
+      </details>
+    </li>
+      {%- else %}
+      {%- set dropdown_id = "pyos-site-nav-" ~ loop.index %}
+    <li class="nav-item dropdown{% if is_active %} current active{% endif %}">
+      {#- data-bs-display="static" turns off Popper so CSS places the
+          menu neatly below the link, as on the Hugo site. #}
+      <button class="btn dropdown-toggle nav-item" type="button"
+        data-bs-toggle="dropdown" data-bs-display="static"
+        aria-expanded="false"
+        aria-controls="{{ dropdown_id }}"{% if is_active %} aria-current="true"{% endif %}>
+        {{ item.name | e }}
+        <i class="fa-solid fa-chevron-down" aria-hidden="true"></i>
+      </button>
+      <ul id="{{ dropdown_id }}" class="dropdown-menu">
+        {%- for child in item.children %}
+        <li>{{ site_nav_link(child, "nav-link dropdown-item") }}</li>
+        {%- endfor %}
+      </ul>
+    </li>
+      {%- endif %}
+    {%- else %}
+    <li class="nav-item{% if is_active %} current active{% endif %}">
+      <a class="nav-link{% if item.get('external') %} nav-external{% endif %}" href="{{ item.url | e }}"
+        {%- if is_active %} aria-current="true"{% endif %}
+        {%- if item.get('external') %} target="_blank" rel="noopener noreferrer" aria-label="{{ item.name | e }} (opens in new tab)"{% endif %}>
+        {{ item.name | e }}
+      </a>
+    </li>
+    {%- endif %}
+    {%- endfor %}
+  </ul>
+</nav>
+{%- endif %}

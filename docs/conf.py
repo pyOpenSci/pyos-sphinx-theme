@@ -38,6 +38,7 @@ html_static_path = ["_static"]
 html_theme_options = {
     "github_url": "https://github.com/pyOpenSci/pyos-sphinx-theme",
     "use_edit_page_button": True,
+    "pyos_docs_label": "Theme guide",
 }
 
 html_context = {
