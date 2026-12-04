@@ -1,13 +1,114 @@
-/* Make sure the header nav is centered  - not sure why it's not overriding*/
-.navbar-header-items .me-auto,
-.me-auto .navbar-header-items__center {
-  margin-left: auto !important;
-  margin-right: auto !important;
-}
+/* Brand-purple header to match the Hugo site nav.
+ * White logo + white top-level links; dropdown panels are white with
+ * dark text (same as clean-hugo `.site-nav__dropdown-menu`).
+ */
 
-.bd-header .navbar-nav li a.nav-link:hover {
-  text-decoration: none;
-  text-decoration-thickness: none;
-  border-bottom: max(3px, 0.1875rem, 0.12em) solid var(--pst-color-link-hover);
-  text-underline-offset: none;
+.bd-header {
+  background-color: var(--color-brand) !important;
+  box-shadow: none;
+  border-bottom: 1px solid color-mix(
+    in srgb,
+    var(--color-text-on-dark) 12%,
+    transparent
+  );
+
+  /* Center the header nav cluster when Bootstrap me-auto is present */
+  .navbar-header-items .me-auto,
+  .me-auto .navbar-header-items__center {
+    margin-left: auto !important;
+    margin-right: auto !important;
+  }
+
+  /* ~5% larger than prior 2.75rem logo / default link size */
+  .navbar-brand img,
+  .navbar-brand .logo__image {
+    height: 2.89rem;
+    width: auto;
+  }
+
+  .bd-header__inner {
+    padding-block: 0.525rem;
+  }
+
+  /* Top-level nav only — exclude .dropdown-item so menu links stay dark */
+  .navbar-nav > .nav-item > a.nav-link,
+  .navbar-nav > .nav-item > .dropdown-toggle {
+    color: var(--color-text-on-dark) !important;
+    font-size: 1.05rem;
+  }
+
+  .navbar-nav > .nav-item > a.nav-link:hover,
+  .navbar-nav > .nav-item > a.nav-link:focus,
+  .navbar-nav > .nav-item > .dropdown-toggle:hover,
+  .navbar-nav > .nav-item > .dropdown-toggle:focus {
+    color: var(--color-link-on-dark) !important;
+    text-decoration: none;
+    border-bottom: max(3px, 0.1875rem, 0.12em) solid
+      var(--color-link-on-dark);
+  }
+
+  /* Icon links (GitHub, Mastodon) + search / sidebar toggles */
+  .navbar-icon-links .nav-link,
+  .pst-navbar-icon,
+  .search-button__button,
+  .search-button-field {
+    color: var(--color-text-on-dark) !important;
+  }
+
+  .navbar-icon-links .nav-link:hover,
+  .pst-navbar-icon:hover,
+  .search-button__button:hover,
+  .search-button-field:hover {
+    color: var(--color-link-on-dark) !important;
+  }
+
+  .search-button-field {
+    border-color: color-mix(
+      in srgb,
+      var(--color-text-on-dark) 35%,
+      transparent
+    );
+    background-color: transparent;
+  }
+
+  /* Dropdown panels: white surface, dark text (Hugo pattern).
+   * Specificity must beat pydata's
+   * `.bd-header ul.navbar-nav li a.nav-link.dropdown-item`.
+   */
+  .dropdown-menu {
+    background-color: var(--color-surface) !important;
+    border: 1px solid var(--color-border);
+    box-shadow: 0 10px 15px -3px rgba(0, 0, 0, 0.1);
+
+    .dropdown-item,
+    a.nav-link,
+    a.nav-link.dropdown-item,
+    a {
+      color: var(--color-text-strong) !important;
+      font-size: 1.05rem;
+    }
+
+    .dropdown-item:hover,
+    .dropdown-item:focus,
+    a.nav-link:hover,
+    a.nav-link:focus,
+    a.nav-link.dropdown-item:hover,
+    a.nav-link.dropdown-item:focus,
+    a:hover,
+    a:focus {
+      color: var(--color-brand) !important;
+      background-color: var(--color-border) !important;
+    }
+  }
+
+  ul.navbar-nav li a.nav-link.dropdown-item {
+    color: var(--color-text-strong) !important;
+    font-size: 1.05rem;
+
+    &:hover,
+    &:focus {
+      color: var(--color-brand) !important;
+      background-color: var(--color-border) !important;
+    }
+  }
 }

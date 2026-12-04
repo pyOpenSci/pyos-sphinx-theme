@@ -1,0 +1,32 @@
+/* Brand-purple footer to match the Hugo site footer. */
+
+.bd-footer {
+  background-color: color-mix(in srgb, var(--color-brand) 92%, black);
+  color: color-mix(
+    in srgb,
+    var(--color-text-on-dark) 90%,
+    transparent
+  );
+  border-top: none;
+  padding-top: 1.5rem;
+  padding-bottom: 1.5rem;
+
+  a {
+    color: var(--color-text-on-dark);
+    text-decoration: underline;
+    text-underline-offset: 0.15em;
+
+    &:hover,
+    &:focus {
+      color: var(--color-link-on-dark);
+    }
+  }
+
+  .copyright,
+  .footer-item,
+  .footer-items__start,
+  .footer-items__end,
+  .footer-items__center {
+    color: inherit;
+  }
+}
