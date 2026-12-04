@@ -1,0 +1,24 @@
+{#
+  This docs site's top-level sections (e.g. Learn, Packaging basics,
+  Tutorials). Same links PyData normally puts in the header: built by
+  PyData's `generate_header_nav_html` from the root toctree, with its
+  current-page state and "More" overflow.
+
+  Shown in the white bar under the purple header (layout.html). It is
+  also in `navbar_center`, hidden in the purple bar, so PyData copies it
+  into the mobile drawer below the site nav.
+#}
+<nav class="pyos-docs-nav" aria-label="{{ project | e }}">
+  <ul class="bd-navbar-elements navbar-nav">
+    {#- PyData lists only the root toctree's children, not the root page.
+        The logo goes to pyopensci.org, so link this site's home here. #}
+    {%- set is_home = pagename == root_doc %}
+    <li class="nav-item pst-header-nav-item{% if is_home %} current active{% endif %}">
+      <a class="nav-link nav-internal" href="{{ pathto(root_doc) }}"
+        {%- if is_home %} aria-current="page"{% endif %}>
+        {{ (theme_pyos_docs_home_label or _("Home")) | e }}
+      </a>
+    </li>
+    {{ generate_header_nav_html(n_links_before_dropdown=theme_header_links_before_dropdown, dropdown_text=theme_header_dropdown_text) }}
+  </ul>
+</nav>

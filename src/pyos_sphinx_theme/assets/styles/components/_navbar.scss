@@ -293,3 +293,112 @@
     }
   }
 }
+
+/* Docs sections (templates/pyos-docs-nav.html).
+ * Hidden in the purple bar; shown in the white bar below it (desktop)
+ * and in PyData's mobile drawer below the site nav.
+ */
+.bd-header .navbar-header-items .pyos-docs-nav {
+  display: none;
+}
+
+.pyos-docs-bar {
+  display: none;
+  background-color: var(--color-surface);
+  border-bottom: 1px solid var(--color-border);
+
+  /* Same breakpoint where PyData swaps the header for the drawer */
+  @media (min-width: $breakpoint-md-lg) {
+    display: block;
+  }
+
+  .pyos-docs-bar__inner {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 1rem;
+    padding-inline: 1rem; /* lines up with .bd-header__inner */
+  }
+
+  .pyos-docs-bar__end {
+    display: flex;
+    align-items: center;
+    gap: 0.5rem;
+  }
+
+  ul.navbar-nav {
+    flex-direction: row;
+    flex-wrap: wrap;
+    gap: 1.5rem;
+    margin: 0;
+    padding: 0;
+    list-style: none;
+
+    > li.nav-item > .nav-link,
+    > li.nav-item > .dropdown-toggle {
+      display: block;
+      padding: 0.75rem 0;
+      color: var(--color-text);
+      text-decoration: none;
+      background: none;
+      border: 0;
+      /* Reserve the underline space so states don't shift the layout */
+      border-bottom: max(3px, 0.1875rem, 0.12em) solid transparent;
+      border-radius: 0;
+
+      &:hover {
+        color: var(--color-brand);
+        border-bottom-color: var(--color-brand-tint);
+      }
+
+      &:focus-visible {
+        outline: max(3px, 0.1875rem) solid var(--color-brand);
+        outline-offset: 2px;
+        box-shadow: none;
+      }
+    }
+
+    /* Current section: brand purple text + underline */
+    > li.nav-item.current > .nav-link {
+      color: var(--color-brand);
+      font-weight: 600;
+      border-bottom-color: var(--color-brand);
+    }
+
+    /* "More" overflow dropdown */
+    .dropdown-menu {
+      border-radius: var(--bs-border-radius-lg);
+      box-shadow: 0 10px 15px -3px rgba(0, 0, 0, 0.1);
+
+      a.nav-link.dropdown-item {
+        color: var(--color-text-strong);
+        text-decoration: none;
+
+        &:hover,
+        &:focus {
+          background-color: var(--color-border);
+        }
+      }
+    }
+  }
+}
+
+/* Drawer: separate the docs sections from the site nav above them */
+.sidebar-header-items .pyos-docs-nav {
+  margin-top: 1rem;
+  padding-top: 1rem;
+  border-top: 1px solid var(--color-border);
+
+  .nav-link {
+    color: var(--color-text);
+
+    &:hover {
+      color: var(--color-brand);
+    }
+  }
+
+  .current > .nav-link {
+    color: var(--color-brand);
+    font-weight: 600;
+  }
+}

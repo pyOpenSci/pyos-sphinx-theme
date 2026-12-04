@@ -10,3 +10,26 @@
   </script>
   {{ super() }}
 {%- endblock %}
+
+{#- Two-tier header: PyData's purple header (pyOpenSci site nav), then a
+    white bar with this docs site's top-level sections. Desktop only; on
+    mobile the sections are in the drawer (see pyos-docs-nav.html). #}
+{% block docs_navbar %}
+  {{ super() }}
+  {%- set docs_bar_end = theme_pyos_docs_bar_end %}
+  {%- if docs_bar_end is string %}
+    {%- set docs_bar_end = docs_bar_end.split(",") | map("trim") | select | list %}
+  {%- endif %}
+  <div class="pyos-docs-bar d-print-none">
+    <div class="pyos-docs-bar__inner bd-page-width">
+      {%- include "pyos-docs-nav.html" %}
+      {%- if docs_bar_end %}
+      <div class="pyos-docs-bar__end">
+        {%- for item in docs_bar_end %}
+        <div class="navbar-item">{% include item if item.endswith(".html") else item ~ ".html" %}</div>
+        {%- endfor %}
+      </div>
+      {%- endif %}
+    </div>
+  </div>
+{% endblock docs_navbar %}

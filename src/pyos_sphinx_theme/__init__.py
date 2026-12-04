@@ -180,13 +180,16 @@ def update_config(app):
         app.config.html_context["default_mode"] = "light"
 
     # Header slots: logo | pyOpenSci site nav | search, icon links.
+    # `pyos-docs-nav` (this site's sections) is hidden in the purple bar
+    # and shown in the white bar below it (layout.html); listing it here
+    # puts it in PyData's mobile drawer, below the site nav.
     # `navbar_persistent` keeps PyData's default (`search-button-field`),
     # which PyData already drops when `disable_search` is set.
     if "navbar_start" not in theme_options:
         theme_options["navbar_start"] = ["navbar-logo"]
 
     if "navbar_center" not in theme_options:
-        theme_options["navbar_center"] = ["pyos-site-nav"]
+        theme_options["navbar_center"] = ["pyos-site-nav", "pyos-docs-nav"]
 
     if "navbar_end" not in theme_options:
         theme_options["navbar_end"] = ["navbar-icon-links"]
