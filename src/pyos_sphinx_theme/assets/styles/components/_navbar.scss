@@ -326,6 +326,18 @@
     gap: 0.5rem;
   }
 
+  .pyos-docs-nav {
+    display: flex;
+    align-items: center;
+    gap: 1.5rem;
+  }
+
+  /* Guide label: set apart from the links by a thin divider */
+  .pyos-docs-nav__label {
+    padding-right: 1.5rem;
+    border-right: 1px solid var(--color-border);
+  }
+
   ul.navbar-nav {
     flex-direction: row;
     flex-wrap: wrap;
@@ -383,11 +395,27 @@
   }
 }
 
+/* Guide label (pyos_docs_label), white bar and drawer. Same treatment
+ * as the Hugo docs section title (`.docs-section-title`). */
+.pyos-docs-nav__label {
+  font-size: 0.875rem;
+  font-weight: 700;
+  color: var(--color-text-muted);
+  text-transform: uppercase;
+  letter-spacing: 0.025em;
+  white-space: nowrap;
+}
+
 /* Drawer: separate the docs sections from the site nav above them */
 .sidebar-header-items .pyos-docs-nav {
   margin-top: 1rem;
   padding-top: 1rem;
   border-top: 1px solid var(--color-border);
+
+  .pyos-docs-nav__label {
+    display: block;
+    margin-bottom: 0.5rem;
+  }
 
   .nav-link {
     color: var(--color-text);

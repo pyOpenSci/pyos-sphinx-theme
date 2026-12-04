@@ -8,7 +8,16 @@
   also in `navbar_center`, hidden in the purple bar, so PyData copies it
   into the mobile drawer below the site nav.
 #}
-<nav class="pyos-docs-nav" aria-label="{{ project | e }}">
+{#- Optional label naming this guide (theme option `pyos_docs_label`, e.g.
+    "Packaging guide"). Written in sentence case, shown in caps by CSS.
+    It is also the nav's accessible name; the visible copy is
+    aria-hidden so screen readers don't hear it twice. (This template is
+    included more than once per page, so no id / aria-labelledby.) #}
+{%- set docs_label = theme_pyos_docs_label or "" %}
+<nav class="pyos-docs-nav" aria-label="{{ (docs_label or project) | e }}">
+  {%- if docs_label %}
+  <span class="pyos-docs-nav__label" aria-hidden="true">{{ docs_label | e }}</span>
+  {%- endif %}
   <ul class="bd-navbar-elements navbar-nav">
     {#- PyData lists only the root toctree's children, not the root page.
         The logo goes to pyopensci.org, so link this site's home here. #}
