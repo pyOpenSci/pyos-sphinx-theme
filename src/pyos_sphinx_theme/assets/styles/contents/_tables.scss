@@ -7,9 +7,14 @@
       color: var(--color-text-on-dark);
     }
   }
-  & th.stub {
+  & th.stub:not(.head) {
     background-color: var(--pst-color-tbl-row);
+    color: var(--color-text-black);
     font-weight: 500;
+
+    & p {
+      color: var(--color-text-black);
+    }
   }
   & td {
     vertical-align: middle;

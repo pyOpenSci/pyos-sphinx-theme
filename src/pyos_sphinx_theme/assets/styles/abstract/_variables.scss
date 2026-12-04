@@ -9,6 +9,7 @@
   --color-brand-hover: #542668;
   --color-brand-outline: #735fab;
   --color-brand-tint: #bab3d4;
+  --color-brand-tint-light: #dcd8e9;
 
   /* Section backgrounds */
   --color-section-light-bg: #e1dfed;
@@ -33,6 +34,7 @@
   --color-text-muted: #4b5563;
   --color-text: #374151;
   --color-text-strong: #111827;
+  --color-text-black: #000000;
 
   /* Links */
   --color-link-hover: #1f4345;
@@ -113,7 +115,7 @@ html[data-theme="dark"] {
   --pst-color-target: var(--color-highlight);
 
   /* Table header / row accents (pyos-table in contents/_tables.scss) */
-  --pst-color-tbl-row: var(--color-brand-tint);
+  --pst-color-tbl-row: var(--color-brand-tint-light);
 }
 
 // Layout
