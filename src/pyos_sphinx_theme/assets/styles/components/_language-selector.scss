@@ -1,0 +1,133 @@
+/* Native language disclosure in the docs bar, header, and mobile drawer. */
+.pyos-language-selector {
+  position: relative;
+  color: var(--color-text);
+  font-size: 0.9rem;
+
+  &__summary {
+    display: list-item; /* retain the native disclosure marker */
+    min-height: 2rem;
+    padding: 0.25rem 0.5rem;
+    border: 1px solid var(--color-brand-outline);
+    border-radius: 0.25rem;
+    cursor: pointer;
+    white-space: nowrap;
+  }
+
+  &__compact-label {
+    display: none;
+  }
+
+  &__summary:hover {
+    border-color: var(--color-brand);
+  }
+
+  &__summary:focus-visible,
+  &__links a:focus-visible {
+    outline: max(3px, 0.1875rem) solid var(--color-brand);
+    outline-offset: 2px;
+  }
+
+  &__links {
+    position: absolute;
+    inset-inline-end: 0;
+    z-index: 10;
+    min-width: 100%;
+    width: max-content;
+    max-width: min(18rem, calc(100vw - 2rem));
+    max-height: 60vh;
+    overflow: auto;
+    list-style: none;
+    margin: 0.25rem 0 0;
+    padding: 0.5rem;
+    border: 1px solid var(--color-border);
+    border-radius: 0.25rem;
+    background-color: var(--color-surface);
+    box-shadow: 0 4px 12px rgb(0 0 0 / 10%);
+
+    a {
+      display: block;
+      padding: 0.35rem 0.5rem;
+      color: var(--color-text);
+      overflow-wrap: anywhere;
+      /* Reserve the marker's width on every link so the names line up */
+      border-inline-start: 3px solid transparent;
+
+      &:hover {
+        color: var(--color-brand);
+        text-decoration: underline;
+      }
+
+      /* Current language: bold with a brand-colored bar, so it does not
+       * rely on color alone */
+      &[aria-current="page"] {
+        color: var(--color-brand);
+        font-weight: 700;
+        border-inline-start-color: var(--color-brand);
+      }
+    }
+  }
+}
+
+/* Keep the purple header's trigger consistent with its search control. */
+.bd-header .pyos-language-selector__summary {
+  color: var(--color-text-on-dark);
+  border-color: color-mix(in srgb, var(--color-text-on-dark) 35%, transparent);
+
+  &:hover {
+    border-color: var(--color-text-on-dark);
+  }
+
+  &:focus-visible {
+    outline-color: var(--color-link-on-dark);
+  }
+}
+
+/* PyData renders persistent items in the header at both desktop and mobile
+ * widths. Use the language code on small screens without changing the
+ * accessible name of the native summary. */
+@media (max-width: 575.98px) {
+  .bd-header .navbar-persistent--mobile .pyos-language-selector {
+    .pyos-language-selector__summary {
+      padding-inline: 0.25rem;
+    }
+
+    .pyos-language-selector__full-label {
+      position: absolute;
+      width: 1px;
+      height: 1px;
+      padding: 0;
+      margin: -1px;
+      overflow: hidden;
+      clip-path: inset(50%);
+      white-space: nowrap;
+    }
+
+    .pyos-language-selector__compact-label {
+      display: inline-block;
+      max-width: 3rem;
+      overflow: hidden;
+      text-overflow: ellipsis;
+      vertical-align: bottom;
+    }
+  }
+}
+
+/* In the mobile drawer, expand in the document flow rather than overlaying
+ * the rest of the navigation. */
+.sidebar-header-items .pyos-language-selector {
+  margin-top: 0.75rem;
+
+  .pyos-language-selector__summary {
+    white-space: normal;
+  }
+
+  .pyos-language-selector__links {
+    position: static;
+    width: auto;
+    max-width: none;
+    max-height: none;
+    overflow: visible;
+    box-shadow: none;
+  }
+}

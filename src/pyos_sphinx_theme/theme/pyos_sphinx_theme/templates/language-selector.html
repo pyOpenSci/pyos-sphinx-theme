@@ -1,0 +1,59 @@
+{#
+  Language selector for multilingual documentation.
+
+  `language` is Sphinx's language configuration. The optional custom
+  html_context values are `languages` (published folder codes), `baseurl`
+  (the site root, default "/"), and `language_names` (display-name overrides).
+  English lives at the root; other languages use their configured folder code.
+  Language tags are normalized for comparison, not for folder names.
+
+  Native disclosure and links work without JavaScript and never navigate
+  merely because the reader changes focus. No IDs are needed.
+#}
+{%- if languages is defined and languages and languages is not string and languages | length > 1 %}
+{%- set lang_current = (language or "en") | replace("_", "-") | lower %}
+{%- set lang_base = (baseurl | default("/", true)).rstrip("/") ~ "/" %}
+{%- set lang_defaults = {"en": "English", "es": "Español", "ja": "日本語",
+                         "pt": "Português", "pt-br": "Português (Brasil)",
+                         "it": "Italiano", "de": "Deutsch",
+                         "el": "Ελληνικά", "bg": "Български"} %}
+{%- set lang_names = language_names | default({}, true) %}
+{%- macro lang_name(code) -%}
+  {%- set tag = code | replace("_", "-") | lower -%}
+  {{- lang_names.get(code, lang_names.get(tag, lang_defaults.get(tag, code))) | e -}}
+{%- endmacro %}
+{%- set current = namespace(code=language or "en") %}
+{%- for lang in languages %}
+  {%- if lang | replace("_", "-") | lower == lang_current %}
+    {%- set current.code = lang %}
+  {%- endif %}
+{%- endfor %}
+{%- if builder == "dirhtml" %}
+  {%- if pagename == "index" %}
+    {%- set lang_page = "" %}
+  {%- elif pagename.endswith("/index") %}
+    {%- set lang_page = pagename[:-5] | urlencode %}
+  {%- else %}
+    {%- set lang_page = (pagename | urlencode) ~ "/" %}
+  {%- endif %}
+{%- else %}
+  {%- set lang_page = (pagename | urlencode) ~ link_suffix %}
+{%- endif %}
+<details class="pyos-language-selector">
+  <summary class="pyos-language-selector__summary">
+    <span class="pyos-language-selector__full-label">
+      {{ _('Language') | e }}: <span lang="{{ lang_current | e }}">{{ lang_name(current.code) }}</span>
+    </span>
+    <span class="pyos-language-selector__compact-label" aria-hidden="true">{{ lang_current | upper | e }}</span>
+  </summary>
+  <ul class="pyos-language-selector__links">
+    {%- for lang in languages %}
+    {%- set lang_tag = lang | replace("_", "-") | lower %}
+    {%- set lang_prefix = "" if lang_tag == "en" else (lang | urlencode) ~ "/" %}
+    <li><a href="{{ (lang_base ~ lang_prefix ~ lang_page) | e }}"
+           lang="{{ lang_tag | e }}" hreflang="{{ lang_tag | e }}"
+           {%- if lang_tag == lang_current %} aria-current="page"{% endif %}>{{ lang_name(lang) }}</a></li>
+    {%- endfor %}
+  </ul>
+</details>
+{%- endif %}
