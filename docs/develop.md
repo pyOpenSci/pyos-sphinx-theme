@@ -45,11 +45,22 @@ Build with a live-reload server that rebuilds when you change files:
 uv run nox -s docs-live
 ```
 
-To force Nox to reinstall session dependencies, pass `-r`:
+To force Nox to recreate the session environment and reinstall its dependencies:
 
 ```console
-uv run nox -s docs -- -r
+uv run nox --no-reuse-existing-virtualenvs -s docs
 ```
+
+## Run the tests
+
+Run the template and Sphinx integration tests:
+
+```console
+uv run nox -s tests
+```
+
+See [tests/README.md](https://github.com/pyOpenSci/pyos-sphinx-theme/blob/main/tests/README.md)
+for instructions on previewing the language selector and validating its responsive behavior.
 
 ## Build the package locally
 

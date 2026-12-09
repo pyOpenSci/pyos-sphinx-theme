@@ -1049,6 +1049,11 @@ docs = [
     { name = "myst-parser" },
 ]
 
+[package.dev-dependencies]
+test = [
+    { name = "beautifulsoup4" },
+]
+
 [package.metadata]
 requires-dist = [
     { name = "ipython", marker = "extra == 'docs'" },
@@ -1065,6 +1070,9 @@ requires-dist = [
     { name = "sphinxext-opengraph", specifier = ">=0.8.0" },
 ]
 provides-extras = ["dev", "docs"]
+
+[package.metadata.requires-dev]
+test = [{ name = "beautifulsoup4" }]
 
 [[package]]
 name = "pyproject-hooks"
