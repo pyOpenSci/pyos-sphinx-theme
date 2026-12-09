@@ -53,6 +53,9 @@ docs = [
   "IPython",
 ]
 
+[dependency-groups]
+test = ["beautifulsoup4"]
+
 [tool.hatch]
 version.source = "vcs"
 build.hooks.vcs.version-file = "src/pyos_sphinx_theme/_version.py"

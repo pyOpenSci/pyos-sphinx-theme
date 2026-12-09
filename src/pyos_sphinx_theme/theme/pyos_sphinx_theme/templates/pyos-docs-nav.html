@@ -30,4 +30,15 @@
     </li>
     {{ generate_header_nav_html(n_links_before_dropdown=theme_header_links_before_dropdown, dropdown_text=theme_header_dropdown_text) }}
   </ul>
+  {#- The desktop white bar renders its own end items. The copy of this
+      navigation in PyData's drawer needs its own language selector. #}
+  {%- if not pyos_docs_bar_desktop | default(false) %}
+    {%- set docs_bar_end = theme_pyos_docs_bar_end or [] %}
+    {%- if docs_bar_end is string %}
+      {%- set docs_bar_end = docs_bar_end.split(",") | map("trim") | select | list %}
+    {%- endif %}
+    {%- if "language-selector" in docs_bar_end or "language-selector.html" in docs_bar_end %}
+      {%- include "language-selector.html" %}
+    {%- endif %}
+  {%- endif %}
 </nav>
