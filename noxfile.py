@@ -17,6 +17,9 @@ import pathlib
 
 import nox
 
+nox.needs_version = ">=2025.02.09"
+PROJECT = nox.project.load_toml("pyproject.toml")
+
 nox.options.reuse_existing_virtualenvs = True
 # Prefer uv for faster session envs; fall back if uv is unavailable.
 nox.options.default_venv_backend = "uv|virtualenv"
@@ -44,6 +47,13 @@ AUTOBUILD_IGNORE = [
     "build_assets",
     "tmp",
 ]
+
+
+@nox.session
+def tests(session):
+    """Run the template and Sphinx integration tests."""
+    session.install("-e", ".", *nox.project.dependency_groups(PROJECT, "test"))
+    session.run("python", "-m", "unittest", "discover", "-s", "tests", "-v", *session.posargs)
 
 
 @nox.session

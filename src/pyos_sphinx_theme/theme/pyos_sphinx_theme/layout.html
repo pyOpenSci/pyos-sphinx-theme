@@ -22,7 +22,9 @@
   {%- endif %}
   <div class="pyos-docs-bar d-print-none">
     <div class="pyos-docs-bar__inner bd-page-width">
-      {%- include "pyos-docs-nav.html" %}
+      {%- with pyos_docs_bar_desktop = true %}
+        {%- include "pyos-docs-nav.html" %}
+      {%- endwith %}
       {%- if docs_bar_end %}
       <div class="pyos-docs-bar__end">
         {%- for item in docs_bar_end %}
