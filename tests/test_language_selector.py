@@ -97,11 +97,11 @@ class TestLanguageSelector(unittest.TestCase):
         return LanguageLinks(self.env.get_template(template).render(self.context | kwargs))
 
     def test_opt_in(self):
-        """Omitted, empty, single-language, and string configs render nothing."""
+        """Omitted, empty, single-language, string, and non-sequence configs render nothing."""
         template = self.env.get_template("language-selector.html")
         context = {k: v for k, v in self.context.items() if k != "languages"}
         self.assertFalse(template.render(context).strip())
-        for languages in (None, [], ["en"], "en"):
+        for languages in (None, [], ["en"], "en", "en,es", True, False, 0, 5):
             with self.subTest(languages=languages):
                 result = self.render(languages=languages)
                 self.assertEqual(result.details, 0)

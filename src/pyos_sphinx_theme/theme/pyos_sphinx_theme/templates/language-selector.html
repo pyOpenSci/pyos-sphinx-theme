@@ -10,7 +10,7 @@
   Native disclosure and links work without JavaScript and never navigate
   merely because the reader changes focus. No IDs are needed.
 #}
-{%- if languages is defined and languages and languages is not string and languages | length > 1 %}
+{%- if languages is defined and languages is sequence and languages is not string and languages | length > 1 %}
 {%- set lang_current = (language or "en") | replace("_", "-") | lower %}
 {%- set lang_base = (baseurl | default("/", true)).rstrip("/") ~ "/" %}
 {%- set lang_defaults = {"en": "English", "es": "Español", "ja": "日本語",
