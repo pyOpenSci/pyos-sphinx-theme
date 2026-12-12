@@ -1,5 +1,7 @@
 name: CD
 
+permissions: {}
+
 on:
   pull_request: {}
   push:
@@ -26,6 +28,8 @@ jobs:
           GH_TOKEN: ${{ github.token }}
 
   build-test:
+    permissions:
+      contents: read
     uses: ./.github/workflows/build-test.yml
 
   deploy:
