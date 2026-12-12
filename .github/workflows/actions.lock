@@ -18,7 +18,7 @@ workflows:
         - 'actions/download-artifact@v8.0.2'
         - 'actions/setup-python@v7.1.0'
         - 'actions/upload-artifact@v7.0.2'
-        - 'pypa/gh-action-pypi-publish@release/v1'
+        - 'pypa/gh-action-pypi-publish@v1.14.3'
         - 'sigstore/gh-action-sigstore-python@v3.5.0'
 dependencies:
     'actions/cache@v6.1.0':
@@ -78,8 +78,8 @@ dependencies:
         commit: 'sha1-c2750eb7eb937599ac859517e7dd23a29f1b3ed7'
         owner_id: 1668291
         repo_id: 217145618
-    'pypa/gh-action-pypi-publish@release/v1':
-        ref: 'release/v1'
+    'pypa/gh-action-pypi-publish@v1.14.3':
+        ref: 'v1.14.3'
         commit: 'sha1-7245906fb61fa33a13554f9d5fb856fe61758086'
         owner_id: 647025
         repo_id: 178055147
