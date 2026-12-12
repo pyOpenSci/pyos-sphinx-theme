@@ -50,6 +50,13 @@
   /* Fonts: H1-H4 Poppins, body Nunito Sans (overrides pydata defaults) */
   --pst-font-family-heading: "Poppins", sans-serif;
   --pst-font-family-base: "Nunito Sans", sans-serif;
+  /* PST >= 0.25 uses this for sidebar titles, toctree captions, search
+   * input and the text logo */
+  --pst-font-family-display: "Nunito Sans", sans-serif;
+
+  /* Full header height. PST >= 0.25 pins the sticky sidebars at this
+   * value, so it must include the room around the logo. */
+  --pst-header-height: 4.8rem;
 
   /* h1/h2 color, used by base/_typography.scss */
   --pyos-heading-color: var(--color-brand);

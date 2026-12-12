@@ -26,10 +26,6 @@
     width: auto;
   }
 
-  .bd-header__inner {
-    padding-block: 0.525rem;
-  }
-
   /* Top-level nav only — exclude .dropdown-item so menu links stay dark */
   .navbar-nav > .nav-item > a.nav-link,
   .navbar-nav > .nav-item > .dropdown-toggle {
