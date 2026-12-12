@@ -92,7 +92,8 @@
       "contributions": [
         "code",
         "bug",
-        "doc"
+        "doc",
+        "security"
       ]
     }
   ],
