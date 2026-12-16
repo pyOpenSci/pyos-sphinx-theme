@@ -41,6 +41,58 @@
     { paths: ["/docs/", "/guide/"], label: "Docs" },
   ];
 
+  /* Which pages come first when several match. Higher numbers win; a section
+   * that isn't listed scores 0. This only changes the order, so nothing is
+   * hidden. The Algolia crawler sets `section` on each page from its URL, and
+   * sorts events by date: upcoming, recent (last 12 months) or past. */
+  const SECTION_SCORES = {
+    tutorial: 7,
+    guide: 6,
+    website: 5,
+    handbook: 5,
+    blog: 4,
+    "event-upcoming": 3,
+    event: 2, // the events list page
+    "event-recent": 2,
+    "event-past": 1,
+    metrics: 0,
+  };
+
+  /* Events move to the top, newest first, when someone searches for one. */
+  const EVENT_SCORES = {
+    ...SECTION_SCORES,
+    "event-upcoming": 11,
+    event: 10,
+    "event-recent": 9,
+    "event-past": 8,
+  };
+  const EVENT_WORDS =
+    /\b(events?|trainings?|workshops?|webinars?|courses?|sprints?|conferences?|talks?|keynotes?|meetups?|scipy|pycon|europython)\b/i;
+
+  function getOptionalFilters(query) {
+    const scores = EVENT_WORDS.test(query || "") ? EVENT_SCORES : SECTION_SCORES;
+    return Object.entries(scores)
+      .filter(([, score]) => score > 0)
+      .map(([section, score]) => `section:${section}<score=${score}>`);
+  }
+
+  /* Adds the section scores to every search. */
+  function withSectionRanking(client) {
+    return {
+      ...client,
+      search: (requests) =>
+        client.search(
+          requests.map((request) => ({
+            ...request,
+            params: {
+              ...request.params,
+              optionalFilters: getOptionalFilters(request.params?.query),
+            },
+          })),
+        ),
+    };
+  }
+
   function getTag(url) {
     const lower = url.toLowerCase();
     const rule = TAG_RULES.find(({ paths }) =>
@@ -99,7 +151,7 @@
     const { appId, apiKey, indexName, placeholder, noResults } = dialog.dataset;
     const search = window.instantsearch({
       indexName,
-      searchClient: window.algoliasearch(appId, apiKey),
+      searchClient: withSectionRanking(window.algoliasearch(appId, apiKey)),
     });
     search.addWidgets([
       window.instantsearch.widgets.searchBox({
