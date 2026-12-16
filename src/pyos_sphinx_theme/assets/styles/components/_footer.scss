@@ -30,3 +30,90 @@
     color: inherit;
   }
 }
+
+/* Centered text block with a comfortable line length. Same width as the
+ * Hugo footer (clean-hugo `.site-footer__copyright`). */
+.bd-footer .bd-footer__inner {
+  /* !important: sections/_container.scss sets .bd-page-width with it */
+  max-width: 56.25rem !important;
+}
+
+/* Social links (templates/pyos-social-links.html).
+ * Same look as the Hugo footer (clean-hugo `.site-footer__social-link`).
+ */
+.bd-footer .pyos-social-links {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 1rem;
+  margin: 0;
+  padding: 0 1rem;
+  list-style: none;
+
+  li {
+    display: inline-flex;
+  }
+
+  .pyos-social-links__link {
+    position: relative;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    width: 2.75rem;
+    height: 2.75rem;
+    color: color-mix(
+      in srgb,
+      var(--color-text-on-dark) 42%,
+      var(--color-brand-tint)
+    );
+    text-decoration: none;
+    border-radius: var(--bs-border-radius-lg);
+    transition: color 0.2s; /* same as Hugo; no transition token */
+
+    i,
+    svg {
+      font-size: 1.75rem;
+    }
+
+    &:hover,
+    &:focus-visible {
+      color: color-mix(
+        in srgb,
+        var(--color-text-on-dark) 92%,
+        var(--color-section-light-bg)
+      );
+    }
+
+    &:focus-visible {
+      outline: 2px solid var(--color-text-on-dark);
+      outline-offset: 2px;
+      box-shadow: none;
+    }
+
+    /* Tooltip with the link's name */
+    &::after {
+      content: attr(data-tooltip);
+      position: absolute;
+      bottom: calc(100% + 0.35rem);
+      left: 50%;
+      transform: translateX(-50%);
+      padding: 0.2rem 0.5rem;
+      font-family: var(--pst-font-family-heading);
+      font-size: 0.7rem;
+      font-weight: 600;
+      line-height: 1.2;
+      white-space: nowrap;
+      color: var(--color-text-on-dark);
+      background-color: color-mix(in srgb, var(--color-brand) 75%, black);
+      border-radius: var(--bs-border-radius-sm);
+      opacity: 0;
+      pointer-events: none;
+      transition: opacity 0.15s;
+    }
+
+    &:hover::after,
+    &:focus-visible::after {
+      opacity: 1;
+    }
+  }
+}

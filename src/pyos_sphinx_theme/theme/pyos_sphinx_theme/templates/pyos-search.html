@@ -1,0 +1,35 @@
+{#- pyOpenSci search: the same Algolia search as the main website, so one
+    search covers the website and every guide.
+
+    Ported from pyopensci.github.io
+    (themes/clean-hugo/layouts/partials/search-overlay.html). Keep the copy
+    in sync with [params.search] in that repo's hugo.toml.
+
+    Replaces PyData's search dialog (see layout.html). PyData's search
+    buttons and Ctrl/Cmd + K open it: static/scripts/pyos-search.js. -#}
+<dialog id="pyos-search-dialog" class="pyos-search" aria-labelledby="pyos-search-title"
+        data-app-id="{{ theme_pyos_search_app_id }}"
+        data-api-key="{{ theme_pyos_search_api_key }}"
+        data-index-name="{{ theme_pyos_search_index_name }}"
+        data-placeholder="{{ _('Search the site...') }}"
+        data-no-results="{{ _('No results') }}">
+  <div class="pyos-search__inner">
+    <div class="pyos-search__header">
+      <div>
+        <p id="pyos-search-title" class="pyos-search__title">{{ _("Search our website") }}</p>
+        <p class="pyos-search__subtitle">{{ _("Our website includes a Python packaging guide, a peer review guide and lessons that we have built. Search below to explore our resources.") }}</p>
+      </div>
+      <button type="button" class="pyos-search__close" aria-label="{{ _('Close search') }}">
+        <i class="fa-solid fa-xmark" aria-hidden="true"></i>
+      </button>
+    </div>
+    <p class="pyos-search__loading" role="status">{{ _("Loading search…") }}</p>
+    <p class="pyos-search__error" role="alert" hidden>
+      {{ _("Search is temporarily unavailable.") }}
+      <a href="{{ pathto('search') }}">{{ _("Search this guide instead") }}</a>
+    </p>
+    <div class="pyos-search__box" role="search"></div>
+    <div class="pyos-search__hits"></div>
+  </div>
+</dialog>
+<script src="{{ pathto('_static/scripts/pyos-search.js', 1) }}" defer></script>

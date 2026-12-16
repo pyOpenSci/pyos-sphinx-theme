@@ -132,6 +132,37 @@ PYOS_SITE_NAV = [
     },
 ]
 
+# Mirrored from pyopensci.github.io hugo.toml [[params.footer.links]]; keep
+# in sync. Same order, labels, icons and URLs.
+PYOS_FOOTER_LINKS = [
+    {
+        "name": "Mastodon",
+        "url": "https://fosstodon.org/@pyOpenSci",
+        "icon": "fa-brands fa-mastodon",
+        "rel_me": True,
+    },
+    {
+        "name": "Bluesky",
+        "url": "https://bsky.app/profile/pyopensci.org",
+        "icon": "fa-solid fa-cloud",
+    },
+    {
+        "name": "LinkedIn",
+        "url": "https://www.linkedin.com/company/pyopensci",
+        "icon": "fa-brands fa-linkedin",
+    },
+    {
+        "name": "GitHub",
+        "url": "https://github.com/pyOpenSci",
+        "icon": "fa-brands fa-github",
+    },
+    {
+        "name": "YouTube",
+        "url": "https://www.youtube.com/@pyopensci",
+        "icon": "fa-brands fa-youtube",
+    },
+]
+
 
 def update_config(app):
     """Update the Sphinx config with theme-specific options."""
@@ -140,15 +171,10 @@ def update_config(app):
     # (`app.builder.theme_options`, falling back to the config).
     theme_options = get_theme_options_dict(app)
 
-    # add icons to the navbar
-    if "icon_links" not in theme_options:
-        theme_options["icon_links"] = [
-            {
-                "name": "Mastodon",
-                "url": "https://fosstodon.org/@pyOpenSci",
-                "icon": "fa-brands fa-mastodon",
-            },
-        ]
+    # Social links in the footer, like the Hugo site.
+    # Set `pyos_footer_links: []` to hide them.
+    if "pyos_footer_links" not in theme_options:
+        theme_options["pyos_footer_links"] = copy.deepcopy(PYOS_FOOTER_LINKS)
 
     # The pyOpenSci site nav replaces the old `external_links` default.
     # Set `pyos_site_nav: []` to hide it.
@@ -179,7 +205,7 @@ def update_config(app):
     if "default_mode" not in app.config.html_context:
         app.config.html_context["default_mode"] = "light"
 
-    # Header slots: logo | pyOpenSci site nav | search, icon links.
+    # Header slots: logo | pyOpenSci site nav | search.
     # `pyos-docs-nav` (this site's sections) is hidden in the purple bar
     # and shown in the white bar below it (layout.html); listing it here
     # puts it in PyData's mobile drawer, below the site nav.
@@ -191,8 +217,15 @@ def update_config(app):
     if "navbar_center" not in theme_options:
         theme_options["navbar_center"] = ["pyos-site-nav", "pyos-docs-nav"]
 
+    # Social links are in the footer, so the header has no icon links. A site
+    # can add them back with `navbar_end: ["navbar-icon-links"]`.
     if "navbar_end" not in theme_options:
-        theme_options["navbar_end"] = ["navbar-icon-links"]
+        theme_options["navbar_end"] = []
+
+    # PyData's search-as-you-type looks for PyData's own search dialog,
+    # which our Algolia search replaces (templates/pyos-search.html).
+    if str(theme_options.get("pyos_search", True)).lower() == "true":
+        theme_options["search_as_you_type"] = False
 
     # Social previews config
     social_cards = getattr(app.config, "ogp_social_cards", None) or {}

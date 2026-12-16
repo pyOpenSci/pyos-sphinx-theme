@@ -11,6 +11,17 @@
   {{ super() }}
 {%- endblock %}
 
+{#- Search: the website's Algolia search replaces PyData's dialog. Turn it
+    off with `pyos_search: False` to get PyData's search of this site only.
+    `disable_search` still removes search altogether. #}
+{% block search_dialog %}
+  {%- if not theme_pyos_search | tobool %}
+    {{- super() }}
+  {%- elif not theme_disable_search | tobool %}
+    {%- include "pyos-search.html" %}
+  {%- endif %}
+{% endblock search_dialog %}
+
 {#- Two-tier header: PyData's purple header (pyOpenSci site nav), then a
     white bar with this docs site's top-level sections. Desktop only; on
     mobile the sections are in the drawer (see pyos-docs-nav.html). #}
@@ -33,3 +44,13 @@
     </div>
   </div>
 {% endblock docs_navbar %}
+
+{#- Social links above PyData's footer items, like the Hugo footer. They
+    are here rather than in `footer_start` so they show up even when a
+    site sets its own footer items. #}
+{%- block footer %}
+  <footer class="bd-footer">
+    {%- include "pyos-social-links.html" %}
+    {%- include "sections/footer.html" %}
+  </footer>
+{%- endblock footer %}

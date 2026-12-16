@@ -1,0 +1,20 @@
+{#
+  pyOpenSci social links: the same icons as the pyopensci.org footer.
+
+  Renders theme option `pyos_footer_links`, a list of
+  `{"name": ..., "url": ..., "icon": ..., "rel_me": bool}`. `rel_me: true`
+  adds rel="me", which Mastodon uses to verify the link.
+  Set `pyos_footer_links: []` to render nothing.
+#}
+{%- set social_links = theme_pyos_footer_links if theme_pyos_footer_links is sequence and theme_pyos_footer_links is not string else [] %}
+{%- if social_links %}
+<ul class="pyos-social-links d-print-none" aria-label="pyOpenSci social links">
+  {%- for link in social_links %}
+  <li>
+    <a class="pyos-social-links__link" href="{{ link.url | e }}" aria-label="{{ link.name | e }}" data-tooltip="{{ link.name | e }}" rel="nofollow noopener noreferrer{% if link.get('rel_me') %} me{% endif %}">
+      <i class="{{ link.icon | e }}" aria-hidden="true"></i>
+    </a>
+  </li>
+  {%- endfor %}
+</ul>
+{%- endif %}
