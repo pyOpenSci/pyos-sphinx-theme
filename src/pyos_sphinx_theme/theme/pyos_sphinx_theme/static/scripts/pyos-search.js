@@ -44,10 +44,14 @@
   /* Which pages come first when several match. Higher numbers win; a section
    * that isn't listed scores 0. This only changes the order, so nothing is
    * hidden. The Algolia crawler sets `section` on each page from its URL, and
-   * sorts events by date: upcoming, recent (last 12 months) or past. */
+   * sorts events by date: upcoming, recent (last 12 months) or past.
+   *
+   * A higher score always beats a better text match, so the main content
+   * shares one score and the best match wins. (With tutorials on top,
+   * "peer review" listed tutorials above the peer review guide.) */
   const SECTION_SCORES = {
-    tutorial: 7,
-    guide: 6,
+    tutorial: 5,
+    guide: 5,
     website: 5,
     handbook: 5,
     blog: 4,
@@ -123,27 +127,64 @@
     );
   }
 
-  /* html and components.Highlight escape the indexed text for us. */
+  /* Words of page text to show under each result, around the match. */
+  const SNIPPET_WORDS = 25;
+
+  /* The index stores "&" as "&amp;" (and "<", ">" likewise). InstantSearch
+   * escapes text again, so titles would show "&amp;". Undo one level, only
+   * inside text that is already escaped, so it's still safe to display. */
+  function fixDoubleEscapes(result) {
+    if (!result || typeof result !== "object") {
+      return result;
+    }
+    return Object.fromEntries(
+      Object.entries(result).map(([key, value]) => [
+        key,
+        key === "value" && typeof value === "string"
+          ? value.replace(/&amp;(amp|lt|gt|quot|#39);/g, "&$1;")
+          : Array.isArray(value)
+            ? value
+            : fixDoubleEscapes(value),
+      ]),
+    );
+  }
+
+  function cleanHits(hits) {
+    return hits.map((hit) => ({
+      ...hit,
+      _highlightResult: fixDoubleEscapes(hit._highlightResult),
+      _snippetResult: fixDoubleEscapes(hit._snippetResult),
+    }));
+  }
+
+  /* Text under a result's title: an excerpt of the matching page text, else
+   * the matching section heading, else the page's summary (its first
+   * paragraph, saved by the Algolia crawler). html, Highlight and Snippet
+   * escape the indexed text for us. */
+  function renderDescription(hit, { components }) {
+    if (hit.content) {
+      return components.Snippet({ hit, attribute: "content" });
+    }
+    if (hit.hierarchy && hit.hierarchy.lvl2) {
+      return components.Highlight({ hit, attribute: "hierarchy.lvl2" });
+    }
+    return hit.summary;
+  }
+
   function renderHit(hit, { html, components }) {
     const title = firstAttribute(hit, [
       "title",
       "hierarchy.lvl1",
       "hierarchy.lvl0",
     ]);
-    const snippet = firstAttribute(hit, [
-      "content",
-      "hierarchy.lvl2",
-      "hierarchy.lvl1",
-    ]);
+    const description = renderDescription(hit, { components });
     return html`<div class="pyos-search__result">
       <span class="pyos-search__tag">${getTag(hit.url)}</span>
       <a class="pyos-search__result-title" href="${hit.url}"
         >${title ? components.Highlight({ hit, attribute: title }) : hit.url}</a
       >
-      ${snippet &&
-      html`<div class="pyos-search__snippet">
-        ${components.Highlight({ hit, attribute: snippet })}
-      </div>`}
+      ${description &&
+      html`<div class="pyos-search__snippet">${description}</div>`}
     </div>`;
   }
 
@@ -154,6 +195,10 @@
       searchClient: withSectionRanking(window.algoliasearch(appId, apiKey)),
     });
     search.addWidgets([
+      window.instantsearch.widgets.configure({
+        attributesToRetrieve: ["hierarchy", "content", "url", "summary"],
+        attributesToSnippet: [`content:${SNIPPET_WORDS}`],
+      }),
       window.instantsearch.widgets.searchBox({
         container: dialog.querySelector(".pyos-search__box"),
         placeholder,
@@ -162,6 +207,7 @@
       window.instantsearch.widgets.hits({
         container: dialog.querySelector(".pyos-search__hits"),
         templates: { item: renderHit, empty: noResults },
+        transformItems: cleanHits,
       }),
     ]);
     search.start();

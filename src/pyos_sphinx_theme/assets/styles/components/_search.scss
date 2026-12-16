@@ -168,7 +168,7 @@ body:has(.pyos-search[open]) {
   padding: 2px 6px;
   border-radius: 0.25rem;
   background-color: var(--color-text-muted);
-  font-size: 0.65rem;
+  font-size: 0.75rem;
   font-weight: 600;
   letter-spacing: 0.05em;
   text-transform: uppercase;
@@ -177,6 +177,8 @@ body:has(.pyos-search[open]) {
 
 .pyos-search__result-title {
   display: block;
+  margin-top: 0.25rem;
+  font-size: 1.25rem;
   font-weight: 600;
   line-height: 1.35;
   color: var(--color-action);
@@ -190,8 +192,8 @@ body:has(.pyos-search[open]) {
 
 .pyos-search__snippet {
   margin-top: 0.3rem;
-  font-size: 0.85rem;
-  line-height: 1.4;
+  font-size: 1rem;
+  line-height: 1.5;
 }
 
 .pyos-search__result mark {
