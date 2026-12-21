@@ -12,7 +12,7 @@ from pydata_sphinx_theme.utils import (
 # from sphinx_book_theme import hash_assets_for_files
 from sphinx.util import logging
 
-__version__ = "0.3"
+__version__ = "0.4"
 current_year = datetime.now().year
 organization_name = "pyOpenSci"
 
