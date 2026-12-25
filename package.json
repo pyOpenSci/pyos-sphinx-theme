@@ -4,6 +4,6 @@
     "copy-fonts": "node -e \"require('fs').cpSync('src/pyos_sphinx_theme/assets/styles/fonts', 'src/pyos_sphinx_theme/theme/pyos_sphinx_theme/static/styles/fonts', {recursive: true, filter: (src) => !src.endsWith('.scss')})\""
   },
   "dependencies": {
-    "sass": "^1.109.0"
+    "sass": "^2.2.0"
   }
 }
