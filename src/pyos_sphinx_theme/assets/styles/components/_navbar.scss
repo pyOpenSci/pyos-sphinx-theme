@@ -109,6 +109,25 @@
   }
 }
 
+/* PyData 0.26.0 hides the search button's label with `display: none` below
+ * 960px, leaving the button unnamed. Hide it visually instead. Remove once
+ * pydata/pydata-sphinx-theme#2659 is in a release.
+ */
+@media (max-width: ($breakpoint-md-lg - 0.02px)) {
+  .search-button-field > .search-button__default-text {
+    display: flex;
+    position: absolute !important;
+    width: 1px !important;
+    height: 1px !important;
+    margin: -1px !important;
+    padding: 0 !important;
+    overflow: hidden !important;
+    clip: rect(0, 0, 0, 0) !important;
+    white-space: nowrap !important;
+    border: 0 !important;
+  }
+}
+
 /* pyOpenSci site nav (templates/pyos-site-nav.html).
  * Purple header: white links, white 3px underline on the active item,
  * teal underline on hover/focus (pattern above), white dropdown panels.
